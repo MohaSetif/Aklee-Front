@@ -2,6 +2,7 @@ import axios from "axios";
 import { Platform } from "react-native";
 import { getToken, setToken } from "./tokenService";
 import { deleteItemAsync } from "expo-secure-store";
+import { AI_URL, API_URL } from "@/constants/config";
 
 export interface LoginForm {
   email: string;
@@ -13,13 +14,11 @@ export interface RegisterForm extends LoginForm {
   confirmPassword: string;
 }
 
-const API_URL = process.env.EXPO_PUBLIC_API_URL
-const AI_URL = process.env.EXPO_PUBLIC_AI_URL
-
 /**
  * Login Function
  */
 export async function loginUser(data: LoginForm): Promise<{ success: boolean; message: string }> {
+  console.log(API_URL)
   try {
     const response = await axios.post(`${API_URL}/login`, {
       email: data.email,
@@ -202,8 +201,6 @@ export const formatNutritionLabel = (data: Record<string, string>) => ({
 export const fetchNutriscore = async (nutrients: Record<string, number>) => {
   // console.log('fetchNutriscore', nutrients);
   const token = await getToken();
-
-  console.log(token)
 
   if (!token) {
     throw new Error("You need to be logged in to use this feature.");
