@@ -14,7 +14,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/aklee_logo.png"
+        "foregroundImage": "./assets/images/aklee_icon.png"
       },
       "permissions": [
         "READ_EXTERNAL_STORAGE",

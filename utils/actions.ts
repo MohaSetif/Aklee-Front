@@ -2,7 +2,8 @@ import axios from "axios";
 import { Platform } from "react-native";
 import { getToken, setToken } from "./tokenService";
 import { deleteItemAsync } from "expo-secure-store";
-import { AI_URL, API_URL } from "@/constants/config";
+import API_CONFIG from "@/constants/config";
+import { handleApiError } from "./handleError";
 
 export interface LoginForm {
   email: string;
@@ -18,9 +19,8 @@ export interface RegisterForm extends LoginForm {
  * Login Function
  */
 export async function loginUser(data: LoginForm): Promise<{ success: boolean; message: string }> {
-  console.log(API_URL)
   try {
-    const response = await axios.post(`${API_URL}/login`, {
+    const response = await axios.post(`${API_CONFIG.API_URL}/login`, {
       email: data.email,
       password: data.password,
       device_name: `${Platform.Version} - ${Platform.OS}`,
@@ -33,14 +33,27 @@ export async function loginUser(data: LoginForm): Promise<{ success: boolean; me
 
     return { success: false, message: "Login failed. Please try again." };
   } catch (error: any) {
+
+    if (error.code === 'ERR_NETWORK') {
+      return { success: false, message: "Network error. Please check your connection." };
+    }
+
     const errors = error.response?.data?.errors;
+    const errorMessage = error.response?.data?.message;
 
     if (errors) {
       const messages = Object.values(errors).flat();
       return { success: false, message: messages[0] as string };
     }
 
-    return { success: false, message: "An error occurred while logging in." };
+    if (errorMessage) {
+      return { success: false, message: errorMessage };
+    }
+
+    return { 
+      success: false, 
+      message: error.message || "An error occurred while logging in." 
+    };
   }
 }
 
@@ -53,7 +66,7 @@ export async function registerUser(data: RegisterForm): Promise<{ success: boole
   }
 
   try {
-    const response = await axios.post(`${API_URL}/register`, {
+    const response = await axios.post(`${API_CONFIG.API_URL}/register`, {
       name: data.name,
       email: data.email,
       password: data.password,
@@ -67,14 +80,7 @@ export async function registerUser(data: RegisterForm): Promise<{ success: boole
 
     return { success: false, message: "Registration failed." };
   } catch (error: any) {
-    const errors = error.response?.data?.errors;
-
-    if (errors) {
-      const messages = Object.values(errors).flat();
-      return { success: false, message: messages[0] as string };
-    }
-
-    return { success: false, message: "An error occurred while registering." };
+    return handleApiError(error);
   }
 }
 
@@ -86,13 +92,13 @@ export async function loadCurrentUser(): Promise<any> {
     const token = await getToken();
     if (!token) return null
 
-    const response = await axios.get(`${API_URL}/user`, {
+    const response = await axios.get(`${API_CONFIG.API_URL}/user`, {
       headers: { Authorization: `Bearer ${token}` },
     });
 
     return response.data;
   } catch (error) {
-    return { success: false, message: "Couldn't retrieve current user's name!" };
+    return handleApiError(error);
   }
 }
 
@@ -101,7 +107,7 @@ export async function loadCurrentUser(): Promise<any> {
  */
 export async function logout(): Promise<any> {
   const token = await getToken()
-  await axios.post(`${API_URL}/logout`, {}, {
+  await axios.post(`${API_CONFIG.API_URL}/logout`, {}, {
     headers: { Authorization: `Bearer ${token}` },
   });
 
@@ -114,12 +120,12 @@ export async function logout(): Promise<any> {
 export async function addComment(text: string): Promise<{ success: boolean; comment?: any; message?: string }> {
   try {
     const token = await getToken();
-    const response = await axios.post(`${API_URL}/add-comment`, { text }, {
+    const response = await axios.post(`${API_CONFIG.API_URL}/add-comment`, { text }, {
       headers: { Authorization: `Bearer ${token}` }
     });
     return { success: true, comment: response.data.comment };
-  } catch (error) {
-    return { success: false, message: "Failed to add comment" };
+  } catch (error: any) {
+    return handleApiError(error);
   }
 }
 
@@ -130,7 +136,7 @@ export async function addComment(text: string): Promise<{ success: boolean; comm
 export async function getMyComments(): Promise<any[]> {
   try {
     const token = await getToken();
-    const response = await axios.get(`${API_URL}/my-comments`, {
+    const response = await axios.get(`${API_CONFIG.API_URL}/my-comments`, {
       headers: { Authorization: `Bearer ${token}` }
     });
     return response.data.comments;
@@ -145,12 +151,12 @@ export async function getMyComments(): Promise<any[]> {
 export async function deleteComment(id: number): Promise<{ success: boolean; message?: string }> {
   try {
     const token = await getToken();
-    const response = await axios.delete(`${API_URL}/delete-comment/${id}`, {
+    const response = await axios.delete(`${API_CONFIG.API_URL}/delete-comment/${id}`, {
       headers: { Authorization: `Bearer ${token}` }
     });
     return { success: true, message: response.data.message };
   } catch (error) {
-    return { success: false, message: "Failed to delete comment" };
+    return handleApiError(error);
   }
 }
 
@@ -171,15 +177,20 @@ export const extractNutritionData = async (imageUri: string) => {
     return { success: false, message: "You need to be logged in to use this feature." };
   }
 
-  const response = await axios.post(`${API_URL}/ocr/process`, formData, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/json',
-      'Content-Type': 'multipart/form-data',
-    },
-  });
+  try {
+    const response = await axios.post(`${API_CONFIG.API_URL}/ocr/process`, formData, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/json',
+        'Content-Type': 'multipart/form-data',
+      },
+    });
 
-  return response.data;
+    return response.data;
+  } catch (error: any) {
+    return handleApiError(error);
+  }
+
 };
 
 export const formatNutritionLabel = (data: Record<string, string>) => ({
@@ -200,27 +211,22 @@ export const formatNutritionLabel = (data: Record<string, string>) => ({
  */
 export const fetchNutriscore = async (nutrients: Record<string, number>) => {
   // console.log('fetchNutriscore', nutrients);
-  const token = await getToken();
-
-  if (!token) {
-    throw new Error("You need to be logged in to use this feature.");
-  }
-
   try {
     const response = await axios.post(
-      `${AI_URL}/predict`,
+      `${API_CONFIG.AI_URL}/predict`,
       nutrients,
       {
         headers: {
-          Authorization: `Bearer ${token}`,
           Accept: 'application/json',
           'Content-Type': 'application/json',
         },
       }
     );
     return response.data;
-  } catch (error) {
-    console.error('Error during fetchNutriscore:', error);
-    throw error; // Rethrow the error for handling at the calling point
+  } catch (error: any) {
+    if (error.code === 'ERR_NETWORK') {
+      return { success: false, message: "Network error. Please check your connection." };
+    }
+    return handleApiError(error);
   }
 };
