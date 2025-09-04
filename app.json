@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "aklee",
-    "slug": "aklee",
+    "name": "",
+    "slug": "Aklee",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/aklee_logo.png",
@@ -14,7 +14,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/aklee_icon.png"
+        "foregroundImage": "./assets/images/adaptive-aklee-icon.png"
       },
       "permissions": [
         "READ_EXTERNAL_STORAGE",

@@ -171,16 +171,9 @@ export const extractNutritionData = async (imageUri: string) => {
     name: 'upload.jpg',
   } as any);
 
-  const token = await getToken();
-
-  if (!token) {
-    return { success: false, message: "You need to be logged in to use this feature." };
-  }
-
   try {
-    const response = await axios.post(`${API_CONFIG.API_URL}/ocr/process`, formData, {
+    const response = await axios.post(`${API_CONFIG.AI_URL}/process`, formData, {
       headers: {
-        Authorization: `Bearer ${token}`,
         Accept: 'application/json',
         'Content-Type': 'multipart/form-data',
       },

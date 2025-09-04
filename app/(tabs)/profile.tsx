@@ -14,11 +14,12 @@ import { Ionicons } from "@expo/vector-icons";
 import AuthContext from "@/contexts/authContext";
 import { logout, addComment, getMyComments, deleteComment } from "@/utils/actions";
 import { Alert } from "react-native";
+import { Comment } from "@/constants/Comment";
 
 export default function Profile() {
   const { user, setUser } = useContext(AuthContext)!;
   const [commentText, setCommentText] = useState("");
-  const [comments, setComments] = useState<any[]>([]);
+  const [comments, setComments] = useState<Comment[]>([]);
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -185,7 +186,7 @@ export default function Profile() {
                     <View className="w-8 h-8 rounded-full overflow-hidden items-center justify-center bg-background-dark mr-2">
                       <Text className="text-white font-medium">{userInitial}</Text>
                     </View>
-                    <Text className="text-white/20 text-sm">You • {new Date().toLocaleDateString()}</Text>
+                    <Text className="text-white/20 text-sm">{new Date(comment.created_at).toLocaleDateString()}</Text>
                   </View>
                   <TouchableOpacity
                     onPress={() =>
