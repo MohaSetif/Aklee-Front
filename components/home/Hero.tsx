@@ -1,14 +1,18 @@
-import React, { useEffect, useRef } from "react";
-import { View, Text, TouchableOpacity, Pressable, Animated, StyleSheet } from "react-native";
+import React, { use, useEffect, useRef, useState } from "react";
+import { View, Text, TouchableOpacity, Pressable, Animated, StyleSheet, FlatList, SafeAreaView, Modal } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { Ionicons, MaterialCommunityIcons, FontAwesome5 } from "@expo/vector-icons";
 import LogoWhite from "@/assets/images/svg/LogoWhite";
+import { useTranslation } from "react-i18next";
+import i18next, { languages } from "@/utils/i18n";
 
 export default function Hero({ user }: { user: any }) {
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const translateYAnim = useRef(new Animated.Value(50)).current;
   const iconPulse = useRef(new Animated.Value(1)).current;
+  const { t, i18n } = useTranslation();
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     Animated.parallel([
@@ -24,6 +28,11 @@ export default function Hero({ user }: { user: any }) {
     ).start();
   }, []);
 
+  const changeLng = (lng: any) => {
+    i18next.changeLanguage(lng);
+    setVisible(false);
+  };
+
   const navigateToScan = () => router.push("/scan");
 
   return (
@@ -36,17 +45,82 @@ export default function Hero({ user }: { user: any }) {
       />
 
       {/* Top Bar */}
-      <View className="mt-8 py-6 px-6 flex-row justify-between items-center">
+    <View className="mt-8 py-6 px-6 flex-row justify-between items-center">
         <LogoWhite w={35} h={35} />
-        {!user ? (
-          <Pressable onPress={() => router.push("/login")}>
-            <Ionicons name="log-in" size={38} color="white" />
-          </Pressable>
-        ) : (
-          <Pressable onPress={() => router.push("/profile")}>
-            <Ionicons name="person-circle-outline" size={38} color="white" />
-          </Pressable>
-        )}
+        <View className="flex-row gap-4 space-x-4">
+          {/* Language Picker */}
+          <SafeAreaView>
+            <Modal
+              visible={visible}
+              animationType="fade"
+              transparent
+              onRequestClose={() => setVisible(false)}
+            >
+              {/* Dark background overlay */}
+              <Pressable
+                className="flex-1 bg-black/40 justify-center items-center"
+                onPress={() => setVisible(false)}
+              >
+                {/* Prevent closing when clicking inside */}
+                <Pressable className="bg-white w-72 rounded-2xl shadow-2xl p-6" onPress={() => {}}>
+                  {/* Header */}
+                  <View className="flex-row justify-between items-center mb-4">
+                    <Text className="text-lg font-bold text-gray-800">🌐 Select Language</Text>
+                    <TouchableOpacity onPress={() => setVisible(false)}>
+                      <Ionicons name="close" size={24} color="#4B5563" />
+                    </TouchableOpacity>
+                  </View>
+
+                  {/* Language list */}
+                  <FlatList
+                    data={Object.keys(languages)}
+                    keyExtractor={(item) => item}
+                    renderItem={({ item }) => {
+                      const label =
+                        item === "en" ? "English" : item === "ara" ? "العربية" : item;
+                      const isActive = i18n.language === item;
+                      return (
+                        <TouchableOpacity
+                          onPress={() => {
+                            changeLng(item);
+                            setVisible(false);
+                          }}
+                          className={`px-4 py-3 rounded-lg mb-2 ${
+                            isActive ? "bg-green-100" : "bg-gray-50"
+                          }`}
+                        >
+                          <Text
+                            className={`text-base ${
+                              isActive ? "text-green-700 font-semibold" : "text-gray-700"
+                            }`}
+                          >
+                            {label}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    }}
+                  />
+                </Pressable>
+              </Pressable>
+            </Modal>
+
+            {/* Language Icon */}
+            <TouchableOpacity className="px-4" onPress={() => setVisible(true)}>
+              <Ionicons name="language-outline" size={35} color="white" />
+            </TouchableOpacity>
+          </SafeAreaView>
+
+          {/* Auth/Profile Button */}
+          {!user ? (
+            <Pressable onPress={() => router.push("/login")}>
+              <Ionicons name="log-in" size={35} color="white" />
+            </Pressable>
+          ) : (
+            <Pressable onPress={() => router.push("/profile")}>
+              <Ionicons name="person-circle-outline" size={35} color="white" />
+            </Pressable>
+          )}
+        </View>
       </View>
 
       {/* Decorative Icons */}
@@ -68,7 +142,7 @@ export default function Hero({ user }: { user: any }) {
       {/* Hero Content */}
       <Animated.View style={[styles.heroContent, { opacity: fadeAnim, transform: [{ translateY: translateYAnim }] }]}>
         <Text className="text-white text-8xl font-extrabold text-center">Aklee</Text>
-        <Text className="text-white text-lg text-center mt-2 font-medium">Decode Nutrition Labels with AI</Text>
+        <Text className="text-white text-lg text-center mt-2 font-medium">{t('tagline')}</Text>
 
         <View className="mt-8">
           <TouchableOpacity
@@ -79,7 +153,7 @@ export default function Hero({ user }: { user: any }) {
             <Animated.View style={{ transform: [{ scale: iconPulse }] }}>
               <Ionicons name="scan" size={24} color="#16a34a" />
             </Animated.View>
-            <Text className="ml-2 text-[#16a34a] font-bold text-lg">Scan Label</Text>
+            <Text className="ml-2 text-[#16a34a] font-bold text-lg">{t('scanButton')}</Text>
           </TouchableOpacity>
         </View>
       </Animated.View>

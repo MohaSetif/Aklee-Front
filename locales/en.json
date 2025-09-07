@@ -1,0 +1,51 @@
+{
+  "tagline": "Decode Nutrition Labels with AI",
+  "scanButton": "Scan Label",
+  "howItWorks": {
+    "title": "How It Works",
+    "subtitle": "Simple steps to decode your nutrition"
+  },
+  "cards": {
+    "1":{
+      "title": "Smart Label Recognition",
+      "text": "Point your camera at any nutrition label, and our AI analyzes the ingredients to help you make informed food choices.",
+      "icon": "food-variant"
+    }, 
+    "2":{
+      "title": "Health Insights",
+      "text": "Get personalized recommendations and health insights based on your dietary preferences, restrictions, and nutritional goals.",
+      "icon": "chart-bar"
+    },  
+    "3":{
+      "title": "User Feedback",
+      "text": "Share your experience, rate your meals, and help us improve the system with valuable user feedback.",
+      "icon": "star"
+    }
+  },
+  "appFeatures": {
+    "1": {
+      "title": "Take a picture of your food product",
+      "description": "Capture an image of any food item's nutrition label using your device's camera to start the analysis process."
+    },
+    "2": {
+      "title": "Crop the image",
+      "description": "Easily crop your image to focus on the relevant section of the nutrition label for more accurate analysis."
+    },
+    "3": {
+      "title": "Go to the app's gallery NutriScan",
+      "description": "Access previously scanned products in your gallery."
+    },
+    "4": {
+      "title": "Set the nutrients manually",
+      "description": "Manually input nutrition values if a label is unreadable or unavailable, ensuring accurate results and full flexibility."
+    },
+    "5": {
+      "title": "Analyze the product",
+      "description": "Let the app automatically interpret the nutrition data and provide a clear summary, including health scores and warnings."
+    },
+    "6": {
+      "title": "Learn more about the product",
+      "description": "Dive deeper into the product's nutritional profile with charts and comparisons to recommended daily intake values."
+    }
+  }
+}

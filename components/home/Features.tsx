@@ -2,8 +2,11 @@ import React from "react";
 import { View, Text, Animated, StyleSheet } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { cards } from "@/constants/Cards";
+import { useTranslation } from "react-i18next";
 
 export default function Features({ fadeAnim, translateYAnim }: any) {
+  const { t } = useTranslation();
+
   return (
     <View className="px-6 py-8">
       <View className="space-y-4">
@@ -22,10 +25,10 @@ export default function Features({ fadeAnim, translateYAnim }: any) {
                   />
                 </View>
                 <View className="ml-3">
-                  <Text className="text-white text-xl font-bold">{card.title}</Text>
+                  <Text className="text-white text-xl font-bold">{t(card.title)}</Text>
                 </View>
               </View>
-              <Text className="text-gray-300 text-base">{card.text}</Text>
+              <Text className="text-gray-300 text-base">{t(card.text)}</Text>
             </View>
           </Animated.View>
         ))}

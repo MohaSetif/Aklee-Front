@@ -8,20 +8,20 @@ export type Card = {
 export const cards: Card[] = [
   {
     id: 1,
-    title: "Smart Label Recognition",
-    text: "Point your camera at any nutrition label, and our AI analyzes the ingredients to help you make informed food choices.",
+    title: "cards.1.title",
+    text: "cards.1.text",
     icon: "food-variant"
   }, 
   {
     id: 2,
-    title: "Health Insights",
-    text: "Get personalized recommendations and health insights based on your dietary preferences, restrictions, and nutritional goals.",
+    title: "cards.2.title",
+    text: "cards.2.text",
     icon: "chart-bar"
   },  
   {
     id: 3,
-    title: "User Feedback",
-    text: "Share your experience, rate your meals, and help us improve the system with valuable user feedback.",
+    title: "cards.3.title",
+    text: "cards.3.text",
     icon: "star"
   }
 
