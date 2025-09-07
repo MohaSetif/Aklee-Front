@@ -1,4 +1,5 @@
 import { MaterialIcons, FontAwesome, MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
+import { JSX } from 'react';
 
 export type NutrientKey = 'energy_kcal' | 'fat' | 'saturated_fat' | 'sugars' | 'salt' | 
                    'fiber' | 'proteins' | 'carbohydrates' | 'fruits_vegetables_nuts';
@@ -92,14 +93,16 @@ export const GRADE_DETAILS: Record<string, string> = {
   'E': 'Unfavorable nutritional quality, avoid eating it!'
 };
 
+export type NutriScoreGrade = 'A' | 'B' | 'C' | 'D' | 'E';
+
 export const getGradeColor = (grade: string | null) => {
-  const upperGrade = grade ? grade.toUpperCase() : '';
-  const colors = {
+  const upperGrade = grade ? grade.toUpperCase() as NutriScoreGrade : '';
+  const colors: Record<NutriScoreGrade, { primary: string; gradient: string[] }> = {
     'A': { primary: '#22c55e', gradient: ['#22c55e', '#16a34a'] },
     'B': { primary: '#84cc16', gradient: ['#84cc16', '#65a30d'] },
     'C': { primary: '#eab308', gradient: ['#eab308', '#ca8a04'] },
     'D': { primary: '#f97316', gradient: ['#f97316', '#ea580c'] },
     'E': { primary: '#ef4444', gradient: ['#ef4444', '#dc2626'] },
   };
-  return colors[upperGrade] || { primary: '#64748b', gradient: ['#64748b', '#475569'] };
+  return colors[upperGrade as NutriScoreGrade] ?? { primary: '#64748b', gradient: ['#64748b', '#475569'] };
 };

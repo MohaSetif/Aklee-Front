@@ -3,7 +3,7 @@ import { View, Text } from "react-native";
 import { NUTRIENT_MAPPING, NutrientKey, NutritionData } from "@/constants/nutrition";
 
 interface Props {
-  editableNutritionData?: Partial<NutritionData>;
+  nutrients?: Partial<NutritionData>;
 }
 
 const NutrientBar = ({ nutrientKey, value }: { nutrientKey: NutrientKey; value: number }) => {
@@ -33,12 +33,12 @@ const NutrientBar = ({ nutrientKey, value }: { nutrientKey: NutrientKey; value: 
   );
 };
 
-export default function NutrientBars({ editableNutritionData = {} }: Props) {
+export default function NutrientBars({ nutrients }: Props) {
   return (
     <View className="w-full mt-8 bg-background-light rounded-xl p-5">
       <Text className="text-white text-xl font-bold mb-4">Nutrition Breakdown</Text>
       {(Object.keys(NUTRIENT_MAPPING) as NutrientKey[]).map(key => (
-        <NutrientBar key={key} nutrientKey={key} value={Number(editableNutritionData[key] || 0)} />
+        <NutrientBar key={key} nutrientKey={key} value={Number((nutrients?.[key] ?? 0))} />
       ))}
     </View>
   );

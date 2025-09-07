@@ -104,7 +104,11 @@ export default function Gallery() {
     setProcessingStage("Calculating nutrition score...");
     try {
       const result = await fetchNutriscore(editableNutritionData);
-      const nutritionLabel = formatNutritionLabel(editableNutritionData);
+      const nutritionLabel = formatNutritionLabel(
+        Object.fromEntries(
+          Object.entries(editableNutritionData).map(([key, value]) => [key, value?.toString() ?? ""])
+        )
+      );
       const uppercaseScore = result.nutriscore?.toUpperCase() || null;
 
       setTrueScore(uppercaseScore);
@@ -143,7 +147,7 @@ export default function Gallery() {
             )}
 
             {nutriScoreResult && (
-              <NutriScoreResults fadeAnim={fadeAnim} scaleAnim={scaleAnim} trueScore={trueScore} resetStates={resetStates} />
+              <NutriScoreResults nutrients={editableNutritionData} fadeAnim={fadeAnim} scaleAnim={scaleAnim} trueScore={trueScore} resetStates={resetStates} />
             )}
 
             {!selectedImage && <HowItWorks />}
