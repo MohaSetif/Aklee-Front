@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from "react";
+import React, { use, useEffect, useRef } from "react";
 import { View, Text, Animated } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { getGradeColor, GRADE_DETAILS } from "@/constants/nutrition";
+import { useT } from "@/constants/useT";
 
 export default function GradeBadge({ grade }: { grade: string | null }) {
   if (!grade) return null;
@@ -10,6 +11,8 @@ export default function GradeBadge({ grade }: { grade: string | null }) {
   const colorInfo = getGradeColor(upperGrade);
   const description = GRADE_DETAILS[upperGrade] || "";
   const pulseAnim = useRef(new Animated.Value(1)).current;
+
+  const t = useT();
 
   useEffect(() => {
     Animated.loop(
@@ -29,7 +32,7 @@ export default function GradeBadge({ grade }: { grade: string | null }) {
           <Text className="text-white text-7xl font-bold">{upperGrade}</Text>
         </LinearGradient>
       </Animated.View>
-      <Text className="text-white text-xl font-medium mt-6 text-center">{description}</Text>
+      <Text className="text-white text-xl font-medium mt-6 text-center">{t(`grades.${upperGrade}`)}</Text>
     </View>
   );
 }

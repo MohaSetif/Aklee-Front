@@ -88,5 +88,70 @@
       "login": "Logging in...",
       "register": "Registering..."
     }
+  },
+  "galleryHeader": {
+    "subtitle": "Analyze nutrition labels with AI"
+  },
+  "imagePicker": {
+    "noImage": "No image selected",
+    "selectButton": "Select Image"
+  },
+  "editForm": {
+    "title": "Edit nutritional values in case of any mismatches",
+    "calculateButton": "Calculate Nutri-Score"
+  },
+  "nutriScoreResults": {
+    "title": "Nutri-Score Result",
+    "description": "The Nutri-Score rates food products on a scale from A (healthiest) to E (least healthy) based on nutritional content.",
+    "scanAnother": "Scan Another Product"
+  },
+  "galleryHowItWorks": {
+    "title": "How It Works",
+    "stepLabel": "Step {{number}}",
+    "step1": {
+      "text": "Select an image of a nutrition label"
+    },
+    "step2": {
+      "text": "Verify or edit the detected nutritional values"
+    },
+    "step3": {
+      "text": "Get your Nutri-Score rating instantly"
+    }
+  },
+  "loading": {
+    "analyzingImage": "Analyzing image...",
+    "calculatingScore": "Calculating score..."
+  },
+  "nutrientBars": {
+    "nutritionBreakdown": "Nutrition Breakdown"
+  },
+  "gallery": {
+    "permissionRequiredTitle": "Permission required",
+    "permissionRequiredMessage": "We need access to your photos to select an image",
+    "noImageAlertTitle": "No Image Selected",
+    "noImageAlertMessage": "Please select an image first.",
+    "processingImage": "Analyzing image...",
+    "calculatingScore": "Calculating nutrition score...",
+    "analyzeButton": "Analyze Nutrition Label",
+    "errorProcessImage": "Failed to process image.",
+    "errorCalculateScore": "Failed to calculate score."
+  },
+  "nutrients": {
+    "Energy": "Energy",
+    "Fat": "Fat",
+    "Saturated Fat": "Saturated Fat",
+    "Carbohydrates": "Carbohydrates",
+    "Sugar": "Sugars",
+    "Fiber": "Fiber",
+    "Protein": "Proteins",
+    "Salt": "Salt",
+    "Fruits, Vegetables & Nuts": "Fruits, Vegetables & Nuts"
+  },
+  "grades": {
+    "A": "Excellent nutritional quality",
+    "B": "Good nutritional quality",
+    "C": "Average nutritional quality",
+    "D": "Poor nutritional quality, do not eat it frequently",
+    "E": "Unfavorable nutritional quality, avoid eating it!"
   }
 }

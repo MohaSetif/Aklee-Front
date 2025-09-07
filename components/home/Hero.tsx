@@ -7,12 +7,14 @@ import LogoWhite from "@/assets/images/svg/LogoWhite";
 import { useTranslation } from "react-i18next";
 import i18next, { languages } from "@/utils/i18n";
 import { setItemAsync } from "expo-secure-store";
+import { useT } from "@/constants/useT";
 
 export default function Hero({ user }: { user: any }) {
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const translateYAnim = useRef(new Animated.Value(50)).current;
   const iconPulse = useRef(new Animated.Value(1)).current;
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
+  const t = useT();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {

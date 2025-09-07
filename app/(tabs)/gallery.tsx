@@ -12,6 +12,7 @@ import EditForm from "@/components/gallery/EditForm";
 import NutriScoreResults from "@/components/gallery/NutriScoreResults";
 import LoadingOverlay from "@/components/gallery/LoadingOverlay";
 import HowItWorks from "@/components/gallery/HowItWorks";
+import { useT } from "@/constants/useT";
 
 export default function Gallery() {
   const scrollViewRef = useRef<ScrollView>(null);
@@ -49,7 +50,7 @@ export default function Gallery() {
   const pickImage = async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== "granted") {
-      Alert.alert("Permission required", "We need access to your photos to select an image");
+      Alert.alert(t("gallery.permissionRequiredTitle"), t("gallery.permissionRequiredMessage"));
       return;
     }
 
@@ -75,12 +76,12 @@ export default function Gallery() {
 
   const processImage = useCallback(async () => {
     if (!selectedImage) {
-      Alert.alert("No Image Selected", "Please select an image first.");
+      Alert.alert(t("gallery.noImageAlertTitle"), t("gallery.noImageAlertMessage"));
       return;
     }
 
     setLoading(true);
-    setProcessingStage("Analyzing image...");
+    setProcessingStage(t('loading.analyzingImage'));
 
     try {
       const response = await extractNutritionData(selectedImage);
@@ -92,7 +93,7 @@ export default function Gallery() {
         showToast({ text: response.message, status: 400 });
       }
     } catch {
-      showToast({ text: "Failed to process image.", status: 500 });
+      showToast({ text: t("gallery.errorProcessImage"), status: 500 });
     } finally {
       setLoading(false);
       setProcessingStage(null);
@@ -101,7 +102,7 @@ export default function Gallery() {
 
   const calculateScore = useCallback(async () => {
     setLoading(true);
-    setProcessingStage("Calculating nutrition score...");
+    setProcessingStage(t("gallery.calculatingScore"));
     try {
       const result = await fetchNutriscore(editableNutritionData);
       const nutritionLabel = formatNutritionLabel(
@@ -115,7 +116,7 @@ export default function Gallery() {
       setNutriScoreResult({ ...result, nutrition: nutritionLabel });
       setShowEditForm(false);
     } catch {
-      showToast({ text: "Failed to calculate score.", status: 400 });
+      showToast({ text: t("gallery.errorCalculateScore"), status: 400 });
     } finally {
       setLoading(false);
       setProcessingStage(null);
@@ -125,6 +126,8 @@ export default function Gallery() {
   const updateNutrientValue = (key: NutrientKey, value: string) => {
     setEditableNutritionData(prev => ({ ...prev, [key]: value.replace(/[^0-9.]/g, "") }));
   };
+
+  const t = useT();
 
   return (
     <View className="flex-1 bg-background-base">
@@ -138,7 +141,7 @@ export default function Gallery() {
 
             {selectedImage && !showEditForm && !nutriScoreResult && (
               <TouchableOpacity onPress={processImage} className="mb-8 bg-primary py-4 px-6 rounded-xl items-center shadow-lg">
-                <Text className="text-white font-bold text-lg">Analyze Nutrition Label</Text>
+                <Text className="text-white font-bold text-lg">{t('gallery.analyzeButton')}</Text>
               </TouchableOpacity>
             )}
 

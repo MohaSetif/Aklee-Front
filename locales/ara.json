@@ -85,5 +85,70 @@
       "login": "جارٍ تسجيل الدخول...",
       "register": "جارٍ إنشاء الحساب..."
     }
+  },
+  "galleryHeader": {
+    "subtitle": "حلل الملصقات الغذائية بالذكاء الاصطناعي"
+  },
+  "imagePicker": {
+    "noImage": "لم يتم اختيار صورة",
+    "selectButton": "اختر صورة"
+  },
+  "editForm": {
+    "title": "قم بتعديل القيم الغذائية في حالة وجود أي أخطاء",
+    "calculateButton": "احسب المؤشر"
+  },
+  "nutriScoreResults": {
+    "title": "نتيجة المؤشر",
+    "description": "يقيم المؤشر المنتجات الغذائية على مقياس من A (الأكثر صحة) إلى E (الأقل صحة) بناءً على المحتوى الغذائي.",
+    "scanAnother": "امسح منتجاً آخر"
+  },
+  "galleryHowItWorks": {
+    "title": "كيف يعمل",
+    "stepLabel": "الخطوة {{number}}",
+    "step1": {
+      "text": "اختر صورة لملصق غذائي"
+    },
+    "step2": {
+      "text": "تحقق أو عدل القيم الغذائية المكتشفة"
+    },
+    "step3": {
+      "text": "احصل على تقييم Nutri-Score فورًا"
+    }
+  },
+  "nutrientBars": {
+    "nutritionBreakdown": "تفصيل التغذية"
+  },
+  "loading": {
+    "analyzingImage": "جارٍ معالجة الصورة...",
+    "calculatingScore": "جارٍ حساب المؤشر..."
+  },
+  "gallery": {
+    "permissionRequiredTitle": "مطلوب إذن",
+    "permissionRequiredMessage": "نحتاج للوصول إلى صورك لاختيار صورة",
+    "noImageAlertTitle": "لم يتم اختيار صورة",
+    "noImageAlertMessage": "الرجاء اختيار صورة أولاً.",
+    "processingImage": "جارٍ تحليل الصورة...",
+    "calculatingScore": "جارٍ حساب المؤشر الغذائي...",
+    "analyzeButton": "حلل الملصق الغذائي",
+    "errorProcessImage": "فشل في معالجة الصورة.",
+    "errorCalculateScore": "فشل في حساب المؤشر."
+  },
+  "nutrients": {
+    "Energy": "الطاقة",
+    "Fat": "الدهون",
+    "Saturated Fat": "الدهون المشبعة",
+    "Carbohydrates": "الكربوهيدرات",
+    "Sugar": "السكريات",
+    "Fiber": "الألياف",
+    "Protein": "البروتينات",
+    "Salt": "الملح",
+    "Fruits, Vegetables & Nuts": "الفواكه، الخضروات والمكسرات"
+  },
+  "grades": {
+    "A": "جودة غذائية ممتازة",
+    "B": "جودة غذائية جيدة",
+    "C": "جودة غذائية متوسطة",
+    "D": "جودة غذائية ضعيفة، لا تستهلكها بكثرة",
+    "E": "جودة غذائية غير مواتية، تجنب تناولها!"
   }
 }
