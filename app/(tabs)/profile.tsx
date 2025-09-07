@@ -6,17 +6,19 @@ import {
   TextInput,
   ScrollView,
   ActivityIndicator,
-  Image,
+  Alert,
 } from "react-native";
 import { router } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
+import { useTranslation } from "react-i18next";
+
 import AuthContext from "@/contexts/authContext";
 import { logout, addComment, getMyComments, deleteComment } from "@/utils/actions";
-import { Alert } from "react-native";
 import { Comment } from "@/constants/Comment";
 
 export default function Profile() {
+  const { t } = useTranslation();
   const { user, setUser } = useContext(AuthContext)!;
   const [commentText, setCommentText] = useState("");
   const [comments, setComments] = useState<Comment[]>([]);
@@ -29,11 +31,11 @@ export default function Profile() {
       const userComments = await getMyComments();
       setComments(userComments);
     } catch (error) {
-      Alert.alert("Error", "Failed to load comments");
+      Alert.alert(t("error.title"), t("error.loadComments"));
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   const handleAddComment = async () => {
     if (!commentText.trim()) return;
@@ -45,7 +47,7 @@ export default function Profile() {
         fetchComments();
       }
     } catch (error) {
-      Alert.alert("Error", "Failed to add comment");
+      Alert.alert(t("error.title"), t("error.addComment"));
     } finally {
       setSubmitting(false);
     }
@@ -58,25 +60,25 @@ export default function Profile() {
         fetchComments();
       }
     } catch (error) {
-      Alert.alert("Error", "Failed to delete comment");
+      Alert.alert(t("error.title"), t("error.deleteComment"));
     }
   };
 
   const handleLogout = async () => {
     Alert.alert(
-      "Logout",
-      "Are you sure you want to logout?",
+      t("profile.logout.title"),
+      t("profile.logout.message"),
       [
-        { text: "Cancel", style: "cancel" },
-        { 
-          text: "Logout", 
+        { text: t("profile.logout.cancel"), style: "cancel" },
+        {
+          text: t("profile.logout.confirm"),
           style: "destructive",
           onPress: async () => {
             await logout();
             setUser(null);
             router.replace("/login");
-          }
-        }
+          },
+        },
       ]
     );
   };
@@ -88,13 +90,19 @@ export default function Profile() {
   if (!user) {
     return (
       <View className="flex-1 items-center justify-center bg-background-base p-6">
-        <Text className="text-2xl font-bold text-white mb-4">Not Logged In</Text>
-        <Text className="text-white/20 mb-6 text-center">Please login to access your profile</Text>
+        <Text className="text-2xl font-bold text-white mb-4">
+          {t("profile.notLoggedIn.title")}
+        </Text>
+        <Text className="text-white/20 mb-6 text-center">
+          {t("profile.notLoggedIn.subtitle")}
+        </Text>
         <TouchableOpacity
           className="bg-primary px-8 py-3 rounded-lg shadow-lg"
           onPress={() => router.replace("/login")}
         >
-          <Text className="text-white text-lg font-medium">Go to Login</Text>
+          <Text className="text-white text-lg font-medium">
+            {t("profile.notLoggedIn.button")}
+          </Text>
         </TouchableOpacity>
       </View>
     );
@@ -105,7 +113,7 @@ export default function Profile() {
   return (
     <ScrollView className="flex-1 bg-background-base">
       <LinearGradient
-        colors={['#7defbd', '#54C392', '#11a765']}
+        colors={["#7defbd", "#54C392", "#11a765"]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         className="pt-14 pb-10 px-6 rounded-b-3xl shadow-lg"
@@ -115,35 +123,41 @@ export default function Profile() {
             <Text className="text-4xl font-bold text-white">{userInitial}</Text>
           </View>
           <Text className="text-3xl font-bold text-white mb-1">{user.name}</Text>
-          <Text className="text-gray-100 text-lg opacity-90 mb-4">{user.email}</Text>
-          
+          <Text className="text-gray-100 text-lg opacity-90 mb-4">
+            {user.email}
+          </Text>
+
           <TouchableOpacity
             className="bg-white/20 px-6 py-2 rounded-full flex-row items-center"
             onPress={handleLogout}
           >
             <Ionicons name="log-out-outline" size={18} color="white" />
-            <Text className="text-white font-medium ml-2">Logout</Text>
+            <Text className="text-white font-medium ml-2">
+              {t("profile.logout.confirm")}
+            </Text>
           </TouchableOpacity>
         </View>
       </LinearGradient>
 
       <View className="px-6 mt-8">
         <View className="bg-background-light rounded-2xl p-6 shadow-lg mb-8">
-          <Text className="text-white text-xl font-semibold mb-4">Share Your Thoughts</Text>
+          <Text className="text-white text-xl font-semibold mb-4">
+            {t("profile.shareThoughts.title")}
+          </Text>
           <View className="flex-row items-end gap-3 w-full mt-4">
             <View className="flex-1">
               <TextInput
                 className="bg-background-dark text-white rounded-xl px-5 py-3"
                 value={commentText}
                 onChangeText={setCommentText}
-                placeholder="Write a comment..."
+                placeholder={t("profile.shareThoughts.placeholder")}
                 placeholderTextColor="gray"
                 multiline
               />
             </View>
 
             <LinearGradient
-              colors={['#7defbd', '#54C392', '#11a765']}
+              colors={["#7defbd", "#54C392", "#11a765"]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={{ padding: 10, borderRadius: 100 }}
@@ -165,15 +179,21 @@ export default function Profile() {
 
         <View className="mb-10">
           <View className="flex-row justify-between items-center mb-4">
-            <Text className="text-white text-xl font-semibold">Your Comments</Text>
+            <Text className="text-white text-xl font-semibold">
+              {t("profile.comments.title")}
+            </Text>
             {loading && <ActivityIndicator color="#9CA3AF" size="small" />}
           </View>
-          
+
           {!loading && comments.length === 0 ? (
             <View className="bg-background-light rounded-2xl p-6 items-center justify-center">
               <Ionicons name="chatbox-outline" size={48} color="gray" />
-              <Text className="text-white/20 mt-3 text-center">No comments yet.</Text>
-              <Text className="text-white/20 text-sm text-center mt-1">Your comments will appear here.</Text>
+              <Text className="text-white/20 mt-3 text-center">
+                {t("profile.comments.emptyTitle")}
+              </Text>
+              <Text className="text-white/20 text-sm text-center mt-1">
+                {t("profile.comments.emptySubtitle")}
+              </Text>
             </View>
           ) : (
             comments.map((comment, index) => (
@@ -186,17 +206,19 @@ export default function Profile() {
                     <View className="w-8 h-8 rounded-full overflow-hidden items-center justify-center bg-background-dark mr-2">
                       <Text className="text-white font-medium">{userInitial}</Text>
                     </View>
-                    <Text className="text-white/20 text-sm">{new Date(comment.created_at).toLocaleDateString()}</Text>
+                    <Text className="text-white/20 text-sm">
+                      {new Date(comment.created_at).toLocaleDateString()}
+                    </Text>
                   </View>
                   <TouchableOpacity
                     onPress={() =>
                       Alert.alert(
-                        "Delete Comment",
-                        "Are you sure you want to delete this comment?",
+                        t("profile.comments.deleteTitle"),
+                        t("profile.comments.deleteMessage"),
                         [
-                          { text: "Cancel", style: "cancel" },
+                          { text: t("profile.comments.deleteCancel"), style: "cancel" },
                           {
-                            text: "Delete",
+                            text: t("profile.comments.deleteConfirm"),
                             style: "destructive",
                             onPress: () => handleDeleteComment(comment.id),
                           },

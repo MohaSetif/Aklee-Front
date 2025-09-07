@@ -19,11 +19,13 @@ import {
 import { useColorScheme } from "nativewind";
 import LogoWhite from "@/assets/images/svg/LogoWhite";
 import { useToast } from "@/contexts/toastContext";
+import { useTranslation } from "react-i18next";
 
 export default function AuthScreen() {
   const router = useRouter();
   const { colorScheme } = useColorScheme();
   const screenWidth = Dimensions.get("window").width;
+  const { t } = useTranslation();
 
   const [mode, setMode] = useState<"login" | "register">("login");
   const [loading, setLoading] = useState("");
@@ -69,7 +71,7 @@ export default function AuthScreen() {
 
   async function handleLogin() {
     setError("");
-    setLoading("Logging in...");
+    setLoading(t("auth.loading.login"));
     const res = await loginUser(loginForm);
     setLoading("");
     if (res.success) {
@@ -83,7 +85,7 @@ export default function AuthScreen() {
 
   async function handleRegister() {
     setError("");
-    setLoading("Registering...");
+    setLoading(t("auth.loading.register"));
     const res = await registerUser(registerForm);
     setLoading("");
     if (res.success) {
@@ -114,7 +116,7 @@ export default function AuthScreen() {
                 mode === "login" ? "text-primary" : "text-white/50"
               }`}
             >
-              Login
+              {t("auth.login")}
             </Text>
           </Pressable>
           <Pressable
@@ -128,7 +130,7 @@ export default function AuthScreen() {
                 mode === "register" ? "text-primary" : "text-white/50"
               }`}
             >
-              Register
+              {t("auth.register")}
             </Text>
           </Pressable>
         </View>
@@ -151,7 +153,7 @@ export default function AuthScreen() {
             style={{ transform: [{ translateX: loginTranslate }] }}
           >
             <TextInput
-              placeholder="Email"
+              placeholder={t("auth.email")}
               value={loginForm.email}
               onChangeText={(text) =>
                 setLoginForm((prev) => ({ ...prev, email: text }))
@@ -161,7 +163,7 @@ export default function AuthScreen() {
             />
             <View className="w-full my-2 relative">
               <TextInput
-                placeholder="Password"
+                placeholder={t("auth.password")}
                 secureTextEntry={!showLoginPassword}
                 value={loginForm.password}
                 onChangeText={(text) =>
@@ -185,7 +187,9 @@ export default function AuthScreen() {
               className="bg-primary px-5 py-3 rounded-lg mt-4"
               onPress={handleLogin}
             >
-              <Text className="text-white text-lg text-center">Login</Text>
+              <Text className="text-white text-lg text-center">
+                {t("auth.login")}
+              </Text>
             </TouchableOpacity>
           </Animated.View>
 
@@ -195,7 +199,7 @@ export default function AuthScreen() {
             style={{ transform: [{ translateX: registerTranslate }] }}
           >
             <TextInput
-              placeholder="Name"
+              placeholder={t("auth.name")}
               value={registerForm.name}
               onChangeText={(text) =>
                 setRegisterForm((prev) => ({ ...prev, name: text }))
@@ -204,7 +208,7 @@ export default function AuthScreen() {
               className="w-full p-3 my-2 border rounded-md border-white/50 text-white"
             />
             <TextInput
-              placeholder="Email"
+              placeholder={t("auth.email")}
               value={registerForm.email}
               onChangeText={(text) =>
                 setRegisterForm((prev) => ({ ...prev, email: text }))
@@ -214,7 +218,7 @@ export default function AuthScreen() {
             />
             <View className="w-full my-2 relative">
               <TextInput
-                placeholder="Password"
+                placeholder={t("auth.password")}
                 secureTextEntry={!showRegisterPassword}
                 value={registerForm.password}
                 onChangeText={(text) =>
@@ -236,7 +240,7 @@ export default function AuthScreen() {
             </View>
             <View className="w-full my-2 relative">
               <TextInput
-                placeholder="Confirm Password"
+                placeholder={t("auth.confirmPassword")}
                 secureTextEntry={!showConfirmPassword}
                 value={registerForm.confirmPassword}
                 onChangeText={(text) =>
@@ -263,7 +267,9 @@ export default function AuthScreen() {
               className="bg-primary px-5 py-3 rounded-lg mt-4"
               onPress={handleRegister}
             >
-              <Text className="text-white text-lg text-center">Register</Text>
+              <Text className="text-white text-lg text-center">
+                {t("auth.register")}
+              </Text>
             </TouchableOpacity>
           </Animated.View>
         </View>

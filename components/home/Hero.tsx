@@ -6,6 +6,7 @@ import { Ionicons, MaterialCommunityIcons, FontAwesome5 } from "@expo/vector-ico
 import LogoWhite from "@/assets/images/svg/LogoWhite";
 import { useTranslation } from "react-i18next";
 import i18next, { languages } from "@/utils/i18n";
+import { setItemAsync } from "expo-secure-store";
 
 export default function Hero({ user }: { user: any }) {
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -30,6 +31,7 @@ export default function Hero({ user }: { user: any }) {
 
   const changeLng = (lng: any) => {
     i18next.changeLanguage(lng);
+    //setItemAsync("user-language", lng);
     setVisible(false);
   };
 
@@ -62,12 +64,12 @@ export default function Hero({ user }: { user: any }) {
                 onPress={() => setVisible(false)}
               >
                 {/* Prevent closing when clicking inside */}
-                <Pressable className="bg-white w-72 rounded-2xl shadow-2xl p-6" onPress={() => {}}>
+                <Pressable className="bg-background-light w-72 rounded-2xl shadow-2xl p-6" onPress={() => {}}>
                   {/* Header */}
                   <View className="flex-row justify-between items-center mb-4">
-                    <Text className="text-lg font-bold text-gray-800">🌐 Select Language</Text>
+                    <Text className="text-lg font-bold text-white">🌐 Select Language</Text>
                     <TouchableOpacity onPress={() => setVisible(false)}>
-                      <Ionicons name="close" size={24} color="#4B5563" />
+                      <Ionicons name="close" size={24} color="gray" />
                     </TouchableOpacity>
                   </View>
 
@@ -86,12 +88,12 @@ export default function Hero({ user }: { user: any }) {
                             setVisible(false);
                           }}
                           className={`px-4 py-3 rounded-lg mb-2 ${
-                            isActive ? "bg-green-100" : "bg-gray-50"
+                            isActive ? "bg-green-800" : "bg-background-lighter"
                           }`}
                         >
                           <Text
                             className={`text-base ${
-                              isActive ? "text-green-700 font-semibold" : "text-gray-700"
+                              isActive ? "text-green-500 font-semibold" : "text-white"
                             }`}
                           >
                             {label}
