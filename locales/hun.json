@@ -1,0 +1,157 @@
+{
+  "tagline": "Táplálkozási címkék dekódolása mesterséges intelligenciával",
+  "scanButton": "Címke beolvasása",
+  "howItWorks": {
+    "title": "Hogyan működik",
+    "subtitle": "Egyszerű lépések a tápértékek megfejtéséhez"
+  },
+  "cards": {
+    "1": {
+      "title": "Intelligens címkefelismerés",
+      "text": "Irányítsd a kamerát bármely táplálkozási címkére, és MI rendszerünk elemzi az összetevőket, hogy segítsen tudatos ételválasztást hozni.",
+      "icon": "food-variant"
+    },
+    "2": {
+      "title": "Egészségügyi betekintések",
+      "text": "Személyre szabott ajánlásokat és egészségügyi betekintéseket kapsz étrendi preferenciáid, korlátozásaid és táplálkozási céljaid alapján.",
+      "icon": "chart-bar"
+    },
+    "3": {
+      "title": "Felhasználói visszajelzés",
+      "text": "Oszd meg tapasztalataidat, értékeld az ételeidet, és segíts fejleszteni a rendszert értékes visszajelzésekkel.",
+      "icon": "star"
+    }
+  },
+  "appFeatures": {
+    "1": {
+      "title": "Készíts fényképet az élelmiszer-termékről",
+      "description": "Készíts fényképet bármely élelmiszer táplálkozási címkéjéről az eszköz kamerájával az elemzés megkezdéséhez."
+    },
+    "2": {
+      "title": "Vágd le a képet",
+      "description": "Könnyedén vágd le a képet, hogy a táplálkozási címke releváns részére összpontosíts a pontosabb elemzés érdekében."
+    },
+    "3": {
+      "title": "Nyisd meg az alkalmazás NutriScan galériáját",
+      "description": "Érd el a korábban beolvasott termékeket a galériádban."
+    },
+    "4": {
+      "title": "Állítsd be manuálisan a tápanyagokat",
+      "description": "Adj meg kézzel tápértékeket, ha a címke olvashatatlan vagy hiányzik, biztosítva a pontos eredményt és a teljes rugalmasságot."
+    },
+    "5": {
+      "title": "Elemezd a terméket",
+      "description": "Hagyd, hogy az alkalmazás automatikusan értelmezze a táplálkozási adatokat, és adjon egyértelmű összefoglalót, beleértve az egészségügyi pontszámokat és figyelmeztetéseket."
+    },
+    "6": {
+      "title": "Tudj meg többet a termékről",
+      "description": "Merülj el a termék táplálkozási profiljában grafikonokkal és összehasonlításokkal az ajánlott napi bevitelhez képest."
+    }
+  },
+  "readiness": "Készen állsz az első termék beolvasására?",
+  "subtitle": "Tudd meg, mi van valójában az ételedben",
+  "getStarted": "Kezdd el a szkennelést",
+  "profile": {
+    "notLoggedIn": {
+      "title": "Nincs bejelentkezve",
+      "subtitle": "Kérjük, jelentkezz be a profilod eléréséhez",
+      "button": "Ugrás a bejelentkezéshez"
+    },
+    "logout": {
+      "title": "Kijelentkezés",
+      "message": "Biztosan ki szeretnél jelentkezni?",
+      "cancel": "Mégse",
+      "confirm": "Kijelentkezés"
+    },
+    "shareThoughts": {
+      "title": "Oszd meg a gondolataidat",
+      "placeholder": "Írj egy hozzászólást..."
+    },
+    "comments": {
+      "title": "Hozzászólásaid",
+      "emptyTitle": "Még nincsenek hozzászólások.",
+      "emptySubtitle": "A hozzászólásaid itt fognak megjelenni.",
+      "deleteTitle": "Hozzászólás törlése",
+      "deleteMessage": "Biztosan törölni szeretnéd ezt a hozzászólást?",
+      "deleteCancel": "Mégse",
+      "deleteConfirm": "Törlés"
+    }
+  },
+  "auth": {
+    "login": "Bejelentkezés",
+    "register": "Regisztráció",
+    "email": "Email",
+    "password": "Jelszó",
+    "confirmPassword": "Jelszó megerősítése",
+    "name": "Név",
+    "loading": {
+      "login": "Bejelentkezés...",
+      "register": "Regisztráció folyamatban..."
+    }
+  },
+  "galleryHeader": {
+    "subtitle": "Táplálkozási címkék elemzése mesterséges intelligenciával"
+  },
+  "imagePicker": {
+    "noImage": "Nincs kép kiválasztva",
+    "selectButton": "Kép kiválasztása"
+  },
+  "editForm": {
+    "title": "Táplálkozási értékek szerkesztése eltérés esetén",
+    "calculateButton": "Nutri-Score kiszámítása"
+  },
+  "nutriScoreResults": {
+    "title": "Nutri-Score eredmény",
+    "description": "A Nutri-Score az élelmiszereket A-tól (legegészségesebb) E-ig (legkevésbé egészséges) terjedő skálán értékeli a tápanyagtartalom alapján.",
+    "scanAnother": "Olvass be egy másik terméket"
+  },
+  "galleryHowItWorks": {
+    "title": "Hogyan működik",
+    "stepLabel": "Lépés {{number}}",
+    "step1": {
+      "text": "Válassz ki egy táplálkozási címkét ábrázoló képet"
+    },
+    "step2": {
+      "text": "Ellenőrizd vagy szerkeszd a felismert tápértékeket"
+    },
+    "step3": {
+      "text": "Azonnal megkapod a Nutri-Score értékelést"
+    }
+  },
+  "loading": {
+    "analyzingImage": "Kép elemzése...",
+    "calculatingScore": "Pontszám számítása..."
+  },
+  "nutrientBars": {
+    "nutritionBreakdown": "Tápanyag-eloszlás"
+  },
+  "gallery": {
+    "permissionRequiredTitle": "Engedély szükséges",
+    "permissionRequiredMessage": "Szükségünk van a fotóidhoz való hozzáférésre a kép kiválasztásához",
+    "noImageAlertTitle": "Nincs kép kiválasztva",
+    "noImageAlertMessage": "Kérjük, előbb válassz ki egy képet.",
+    "processingImage": "Kép elemzése...",
+    "calculatingScore": "Tápérték-pontszám számítása...",
+    "analyzeButton": "Táplálkozási címke elemzése",
+    "errorProcessImage": "A kép feldolgozása sikertelen.",
+    "errorCalculateScore": "A pontszám számítása sikertelen."
+  },
+  "nutrients": {
+    "Energy": "Energia",
+    "Fat": "Zsír",
+    "Saturated Fat": "Telített zsírok",
+    "Carbohydrates": "Szénhidrátok",
+    "Sugar": "Cukrok",
+    "Fiber": "Rost",
+    "Protein": "Fehérje",
+    "Salt": "Só",
+    "Fruits, Vegetables & Nuts": "Gyümölcsök, zöldségek és diófélék"
+  },
+  "grades": {
+    "A": "Kiváló tápérték",
+    "B": "Jó tápérték",
+    "C": "Átlagos tápérték",
+    "D": "Gyenge tápérték, ne fogyaszd gyakran",
+    "E": "Kedvezőtlen tápérték, kerüld a fogyasztását!"
+  }
+}

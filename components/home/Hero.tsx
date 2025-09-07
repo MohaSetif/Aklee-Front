@@ -5,9 +5,10 @@ import { router } from "expo-router";
 import { Ionicons, MaterialCommunityIcons, FontAwesome5 } from "@expo/vector-icons";
 import LogoWhite from "@/assets/images/svg/LogoWhite";
 import { useTranslation } from "react-i18next";
-import i18next, { languages } from "@/utils/i18n";
+import i18next from "@/utils/i18n";
 import { setItemAsync } from "expo-secure-store";
 import { useT } from "@/constants/useT";
+import { LanguageKey, languages } from "@/constants/Languages";
 
 export default function Hero({ user }: { user: any }) {
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -75,35 +76,34 @@ export default function Hero({ user }: { user: any }) {
                     </TouchableOpacity>
                   </View>
 
-                  {/* Language list */}
-                  <FlatList
-                    data={Object.keys(languages)}
-                    keyExtractor={(item) => item}
-                    renderItem={({ item }) => {
-                      const label =
-                        item === "en" ? "English" : item === "ara" ? "العربية" : item;
-                      const isActive = i18n.language === item;
-                      return (
-                        <TouchableOpacity
-                          onPress={() => {
-                            changeLng(item);
-                            setVisible(false);
-                          }}
-                          className={`px-4 py-3 rounded-lg mb-2 ${
-                            isActive ? "bg-green-800" : "bg-background-lighter"
+                 <FlatList
+                  data={Object.keys(languages) as LanguageKey[]}
+                  keyExtractor={(item) => item}
+                  renderItem={({ item }) => {
+                    const label = languages[item].name;
+                    const isActive = i18n.language === item;
+
+                    return (
+                      <TouchableOpacity
+                        onPress={() => {
+                          changeLng(item);
+                          setVisible(false);
+                        }}
+                        className={`px-4 py-3 rounded-lg mb-2 ${
+                          isActive ? "bg-green-800" : "bg-background-lighter"
+                        }`}
+                      >
+                        <Text
+                          className={`text-base ${
+                            isActive ? "text-green-500 font-semibold" : "text-white"
                           }`}
                         >
-                          <Text
-                            className={`text-base ${
-                              isActive ? "text-green-500 font-semibold" : "text-white"
-                            }`}
-                          >
-                            {label}
-                          </Text>
-                        </TouchableOpacity>
-                      );
-                    }}
-                  />
+                          {label}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  }}
+                />
                 </Pressable>
               </Pressable>
             </Modal>

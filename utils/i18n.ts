@@ -2,10 +2,20 @@ import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from '../locales/en.json';
 import ara from '../locales/ara.json';
+import fr from '../locales/fr.json';
+import ita from '../locales/ita.json';
+import deu from '../locales/deu.json';
+import hun from '../locales/hun.json';
+import esp from '../locales/esp.json'
 
 export const languages = {    
     en: { translation: en },
     ara: { translation: ara },
+    fr: { translation: fr },
+    ita: { translation: ita },
+    deu: { translation: deu },
+    hun: { translation: hun },
+    esp: { translation: esp }
 }
 
 

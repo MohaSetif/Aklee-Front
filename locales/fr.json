@@ -1,0 +1,157 @@
+{
+  "tagline": "Décodez les étiquettes nutritionnelles avec l'IA",
+  "scanButton": "Scanner l'étiquette",
+  "howItWorks": {
+    "title": "Comment ça marche",
+    "subtitle": "Des étapes simples pour décoder votre nutrition"
+  },
+  "cards": {
+    "1": {
+      "title": "Reconnaissance intelligente des étiquettes",
+      "text": "Pointez votre caméra sur une étiquette nutritionnelle et notre IA analyse les ingrédients pour vous aider à faire des choix alimentaires éclairés.",
+      "icon": "food-variant"
+    },
+    "2": {
+      "title": "Analyses de santé",
+      "text": "Obtenez des recommandations personnalisées et des analyses de santé basées sur vos préférences alimentaires, restrictions et objectifs nutritionnels.",
+      "icon": "chart-bar"
+    },
+    "3": {
+      "title": "Retour utilisateur",
+      "text": "Partagez votre expérience, évaluez vos repas et aidez-nous à améliorer le système avec vos précieux retours.",
+      "icon": "star"
+    }
+  },
+  "appFeatures": {
+    "1": {
+      "title": "Prenez une photo de votre produit alimentaire",
+      "description": "Capturez l’étiquette nutritionnelle de n’importe quel produit alimentaire avec l’appareil photo de votre téléphone pour lancer l’analyse."
+    },
+    "2": {
+      "title": "Recadrez l’image",
+      "description": "Recadrez facilement votre image pour vous concentrer sur la section pertinente de l’étiquette nutritionnelle."
+    },
+    "3": {
+      "title": "Accédez à la galerie de l'application NutriScan",
+      "description": "Accédez aux produits scannés précédemment dans votre galerie."
+    },
+    "4": {
+      "title": "Saisissez les nutriments manuellement",
+      "description": "Entrez manuellement les valeurs nutritionnelles si une étiquette est illisible ou absente."
+    },
+    "5": {
+      "title": "Analysez le produit",
+      "description": "Laissez l’application interpréter automatiquement les données nutritionnelles et fournir un résumé clair avec scores et avertissements."
+    },
+    "6": {
+      "title": "En savoir plus sur le produit",
+      "description": "Explorez le profil nutritionnel du produit avec des graphiques et des comparaisons aux apports journaliers recommandés."
+    }
+  },
+  "readiness": "Prêt à scanner votre premier produit ?",
+  "subtitle": "Découvrez ce qu’il y a vraiment dans vos aliments",
+  "getStarted": "Commencer le scan",
+  "profile": {
+    "notLoggedIn": {
+      "title": "Non connecté",
+      "subtitle": "Veuillez vous connecter pour accéder à votre profil",
+      "button": "Aller à la connexion"
+    },
+    "logout": {
+      "title": "Déconnexion",
+      "message": "Êtes-vous sûr de vouloir vous déconnecter ?",
+      "cancel": "Annuler",
+      "confirm": "Se déconnecter"
+    },
+    "shareThoughts": {
+      "title": "Partagez vos idées",
+      "placeholder": "Écrivez un commentaire..."
+    },
+    "comments": {
+      "title": "Vos commentaires",
+      "emptyTitle": "Aucun commentaire pour l’instant.",
+      "emptySubtitle": "Vos commentaires apparaîtront ici.",
+      "deleteTitle": "Supprimer le commentaire",
+      "deleteMessage": "Voulez-vous vraiment supprimer ce commentaire ?",
+      "deleteCancel": "Annuler",
+      "deleteConfirm": "Supprimer"
+    }
+  },
+  "auth": {
+    "login": "Connexion",
+    "register": "Inscription",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "confirmPassword": "Confirmez le mot de passe",
+    "name": "Nom",
+    "loading": {
+      "login": "Connexion...",
+      "register": "Inscription..."
+    }
+  },
+  "galleryHeader": {
+    "subtitle": "Analysez les étiquettes nutritionnelles avec l’IA"
+  },
+  "imagePicker": {
+    "noImage": "Aucune image sélectionnée",
+    "selectButton": "Sélectionner une image"
+  },
+  "editForm": {
+    "title": "Modifier les valeurs nutritionnelles en cas d’erreurs",
+    "calculateButton": "Calculer le Nutri-Score"
+  },
+  "nutriScoreResults": {
+    "title": "Résultat Nutri-Score",
+    "description": "Le Nutri-Score évalue les produits alimentaires de A (le plus sain) à E (le moins sain).",
+    "scanAnother": "Scanner un autre produit"
+  },
+  "galleryHowItWorks": {
+    "title": "Comment ça marche",
+    "stepLabel": "Étape {{number}}",
+    "step1": {
+      "text": "Sélectionnez une image d’étiquette nutritionnelle"
+    },
+    "step2": {
+      "text": "Vérifiez ou modifiez les valeurs détectées"
+    },
+    "step3": {
+      "text": "Obtenez instantanément votre Nutri-Score"
+    }
+  },
+  "loading": {
+    "analyzingImage": "Analyse de l’image...",
+    "calculatingScore": "Calcul du score..."
+  },
+  "nutrientBars": {
+    "nutritionBreakdown": "Répartition nutritionnelle"
+  },
+  "gallery": {
+    "permissionRequiredTitle": "Permission requise",
+    "permissionRequiredMessage": "Nous avons besoin d’accéder à vos photos",
+    "noImageAlertTitle": "Aucune image sélectionnée",
+    "noImageAlertMessage": "Veuillez d’abord sélectionner une image.",
+    "processingImage": "Analyse de l’image...",
+    "calculatingScore": "Calcul du score nutritionnel...",
+    "analyzeButton": "Analyser l’étiquette",
+    "errorProcessImage": "Échec de l’analyse de l’image.",
+    "errorCalculateScore": "Échec du calcul du score."
+  },
+  "nutrients": {
+    "Energy": "Énergie",
+    "Fat": "Graisse",
+    "Saturated Fat": "Graisse saturée",
+    "Carbohydrates": "Glucides",
+    "Sugar": "Sucres",
+    "Fiber": "Fibres",
+    "Protein": "Protéines",
+    "Salt": "Sel",
+    "Fruits, Vegetables & Nuts": "Fruits, légumes et noix"
+  },
+  "grades": {
+    "A": "Excellente qualité nutritionnelle",
+    "B": "Bonne qualité nutritionnelle",
+    "C": "Qualité nutritionnelle moyenne",
+    "D": "Qualité nutritionnelle faible, à consommer rarement",
+    "E": "Qualité nutritionnelle défavorable, à éviter"
+  }
+}

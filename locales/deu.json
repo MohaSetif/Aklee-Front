@@ -1,0 +1,157 @@
+{
+  "tagline": "Nährwertangaben mit KI entschlüsseln",
+  "scanButton": "Etikett scannen",
+  "howItWorks": {
+    "title": "So funktioniert es",
+    "subtitle": "Einfache Schritte zur Entschlüsselung deiner Nährwerte"
+  },
+  "cards": {
+    "1": {
+      "title": "Intelligente Etiketterkennung",
+      "text": "Richte deine Kamera auf ein beliebiges Nährwertetikett, und unsere KI analysiert die Inhaltsstoffe, um dir bei informierten Essensentscheidungen zu helfen.",
+      "icon": "food-variant"
+    },
+    "2": {
+      "title": "Gesundheitseinblicke",
+      "text": "Erhalte personalisierte Empfehlungen und Gesundheitseinblicke basierend auf deinen Ernährungspräferenzen, Einschränkungen und Zielen.",
+      "icon": "chart-bar"
+    },
+    "3": {
+      "title": "Nutzerfeedback",
+      "text": "Teile deine Erfahrungen, bewerte deine Mahlzeiten und hilf uns, das System mit wertvollem Feedback zu verbessern.",
+      "icon": "star"
+    }
+  },
+  "appFeatures": {
+    "1": {
+      "title": "Mach ein Foto von deinem Lebensmittelprodukt",
+      "description": "Fotografiere das Nährwertetikett eines Lebensmittels mit der Kamera deines Geräts, um die Analyse zu starten."
+    },
+    "2": {
+      "title": "Bild zuschneiden",
+      "description": "Schneide dein Bild einfach zu, um den relevanten Bereich des Nährwertetiketts für eine genauere Analyse hervorzuheben."
+    },
+    "3": {
+      "title": "Zur Galerie der App NutriScan gehen",
+      "description": "Greife auf zuvor gescannte Produkte in deiner Galerie zu."
+    },
+    "4": {
+      "title": "Nährstoffe manuell eingeben",
+      "description": "Gib Nährwertangaben manuell ein, wenn ein Etikett unlesbar oder nicht vorhanden ist, um genaue Ergebnisse und volle Flexibilität zu gewährleisten."
+    },
+    "5": {
+      "title": "Produkt analysieren",
+      "description": "Lass die App die Nährwertdaten automatisch interpretieren und eine klare Zusammenfassung mit Gesundheitsbewertungen und Warnungen liefern."
+    },
+    "6": {
+      "title": "Mehr über das Produkt erfahren",
+      "description": "Tauche tiefer in das Nährwertprofil des Produkts ein – mit Diagrammen und Vergleichen zu den empfohlenen Tagesmengen."
+    }
+  },
+  "readiness": "Bereit, dein erstes Produkt zu scannen?",
+  "subtitle": "Entdecke, was wirklich in deinem Essen steckt",
+  "getStarted": "Scan starten",
+  "profile": {
+    "notLoggedIn": {
+      "title": "Nicht eingeloggt",
+      "subtitle": "Bitte melde dich an, um auf dein Profil zuzugreifen",
+      "button": "Zum Login"
+    },
+    "logout": {
+      "title": "Abmelden",
+      "message": "Bist du sicher, dass du dich abmelden möchtest?",
+      "cancel": "Abbrechen",
+      "confirm": "Abmelden"
+    },
+    "shareThoughts": {
+      "title": "Teile deine Gedanken",
+      "placeholder": "Schreibe einen Kommentar..."
+    },
+    "comments": {
+      "title": "Deine Kommentare",
+      "emptyTitle": "Noch keine Kommentare.",
+      "emptySubtitle": "Deine Kommentare erscheinen hier.",
+      "deleteTitle": "Kommentar löschen",
+      "deleteMessage": "Bist du sicher, dass du diesen Kommentar löschen möchtest?",
+      "deleteCancel": "Abbrechen",
+      "deleteConfirm": "Löschen"
+    }
+  },
+  "auth": {
+    "login": "Einloggen",
+    "register": "Registrieren",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "confirmPassword": "Passwort bestätigen",
+    "name": "Name",
+    "loading": {
+      "login": "Einloggen...",
+      "register": "Registrieren..."
+    }
+  },
+  "galleryHeader": {
+    "subtitle": "Nährwertangaben mit KI analysieren"
+  },
+  "imagePicker": {
+    "noImage": "Kein Bild ausgewählt",
+    "selectButton": "Bild auswählen"
+  },
+  "editForm": {
+    "title": "Bearbeite die Nährwertangaben bei Abweichungen",
+    "calculateButton": "Nutri-Score berechnen"
+  },
+  "nutriScoreResults": {
+    "title": "Nutri-Score Ergebnis",
+    "description": "Der Nutri-Score bewertet Lebensmittelprodukte auf einer Skala von A (am gesündesten) bis E (am wenigsten gesund) basierend auf dem Nährwertgehalt.",
+    "scanAnother": "Ein weiteres Produkt scannen"
+  },
+  "galleryHowItWorks": {
+    "title": "So funktioniert es",
+    "stepLabel": "Schritt {{number}}",
+    "step1": {
+      "text": "Wähle ein Bild eines Nährwertetiketts aus"
+    },
+    "step2": {
+      "text": "Überprüfe oder bearbeite die erkannten Nährwertangaben"
+    },
+    "step3": {
+      "text": "Erhalte sofort deine Nutri-Score-Bewertung"
+    }
+  },
+  "loading": {
+    "analyzingImage": "Bild wird analysiert...",
+    "calculatingScore": "Score wird berechnet..."
+  },
+  "nutrientBars": {
+    "nutritionBreakdown": "Nährwertaufschlüsselung"
+  },
+  "gallery": {
+    "permissionRequiredTitle": "Berechtigung erforderlich",
+    "permissionRequiredMessage": "Wir benötigen Zugriff auf deine Fotos, um ein Bild auszuwählen",
+    "noImageAlertTitle": "Kein Bild ausgewählt",
+    "noImageAlertMessage": "Bitte wähle zuerst ein Bild aus.",
+    "processingImage": "Bild wird analysiert...",
+    "calculatingScore": "Nährwert-Score wird berechnet...",
+    "analyzeButton": "Nährwertetikett analysieren",
+    "errorProcessImage": "Bild konnte nicht verarbeitet werden.",
+    "errorCalculateScore": "Score konnte nicht berechnet werden."
+  },
+  "nutrients": {
+    "Energy": "Energie",
+    "Fat": "Fett",
+    "Saturated Fat": "Gesättigte Fette",
+    "Carbohydrates": "Kohlenhydrate",
+    "Sugar": "Zucker",
+    "Fiber": "Ballaststoffe",
+    "Protein": "Proteine",
+    "Salt": "Salz",
+    "Fruits, Vegetables & Nuts": "Obst, Gemüse & Nüsse"
+  },
+  "grades": {
+    "A": "Ausgezeichnete Nährwertqualität",
+    "B": "Gute Nährwertqualität",
+    "C": "Durchschnittliche Nährwertqualität",
+    "D": "Geringe Nährwertqualität, nicht häufig verzehren",
+    "E": "Ungünstige Nährwertqualität, am besten vermeiden!"
+  }
+}
