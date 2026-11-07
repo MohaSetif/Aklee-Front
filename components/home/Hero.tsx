@@ -32,9 +32,8 @@ export default function Hero({ user }: { user: any }) {
     ).start();
   }, []);
 
-  const changeLng = (lng: any) => {
+  const changeLng = async (lng: string) => {
     i18next.changeLanguage(lng);
-    //setItemAsync("user-language", lng);
     setVisible(false);
   };
 

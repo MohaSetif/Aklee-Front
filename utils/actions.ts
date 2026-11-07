@@ -4,6 +4,7 @@ import { getToken, setToken } from "./tokenService";
 import { deleteItemAsync } from "expo-secure-store";
 import API_CONFIG from "@/constants/config";
 import { handleApiError } from "./handleError";
+import { User } from "@/contexts/authContext";
 
 export interface LoginForm {
   email: string;
@@ -35,6 +36,7 @@ export async function loginUser(data: LoginForm): Promise<{ success: boolean; me
   } catch (error: any) {
 
     if (error.code === 'ERR_NETWORK') {
+      console.log(error)
       return { success: false, message: "Network error. Please check your connection." };
     }
 
@@ -87,7 +89,7 @@ export async function registerUser(data: RegisterForm): Promise<{ success: boole
 /**
  * Load Current User Function
  */
-export async function loadCurrentUser(): Promise<any> {
+export async function loadCurrentUser(): Promise<User | null> {
   try {
     const token = await getToken();
     if (!token) return null
@@ -98,7 +100,8 @@ export async function loadCurrentUser(): Promise<any> {
 
     return response.data;
   } catch (error) {
-    return handleApiError(error);
+    console.log('Failed to load user:', error);
+    return null;
   }
 }
 

@@ -7,6 +7,7 @@ import {
   Pressable,
   Animated,
   Dimensions,
+  I18nManager,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { Feather } from "@expo/vector-icons";
@@ -25,7 +26,8 @@ export default function AuthScreen() {
   const router = useRouter();
   const { colorScheme } = useColorScheme();
   const screenWidth = Dimensions.get("window").width;
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { showToast } = useToast();
 
   const [mode, setMode] = useState<"login" | "register">("login");
   const [loading, setLoading] = useState("");
@@ -47,6 +49,8 @@ export default function AuthScreen() {
     confirmPassword: "",
   });
 
+  const isRTL = i18n.language === "ara" || I18nManager.isRTL;
+
   const slideAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -66,8 +70,6 @@ export default function AuthScreen() {
     inputRange: [0, 1],
     outputRange: [screenWidth, 0],
   });
-
-  const { showToast } = useToast();
 
   async function handleLogin() {
     setError("");
@@ -159,6 +161,7 @@ export default function AuthScreen() {
                 setLoginForm((prev) => ({ ...prev, email: text }))
               }
               placeholderTextColor="gray"
+              style={{ textAlign: isRTL ? "right" : "left" }}
               className="w-full p-3 my-2 border rounded-md border-white/50 text-white"
             />
             <View className="w-full my-2 relative">
@@ -170,10 +173,11 @@ export default function AuthScreen() {
                   setLoginForm((prev) => ({ ...prev, password: text }))
                 }
                 placeholderTextColor="gray"
-                className="w-full p-3 pr-10 border rounded-md border-white/50 text-white"
+                style={{ textAlign: isRTL ? "right" : "left" }}
+                className="w-full p-3 border rounded-md border-white/50 text-white"
               />
               <TouchableOpacity
-                className="absolute right-3 top-3"
+                className={`absolute top-3 ${isRTL ? "left-3" : "right-3"}`}
                 onPress={() => setShowLoginPassword((prev) => !prev)}
               >
                 <Feather
@@ -205,6 +209,7 @@ export default function AuthScreen() {
                 setRegisterForm((prev) => ({ ...prev, name: text }))
               }
               placeholderTextColor="gray"
+              style={{ textAlign: isRTL ? "right" : "left" }}
               className="w-full p-3 my-2 border rounded-md border-white/50 text-white"
             />
             <TextInput
@@ -214,6 +219,7 @@ export default function AuthScreen() {
                 setRegisterForm((prev) => ({ ...prev, email: text }))
               }
               placeholderTextColor="gray"
+              style={{ textAlign: isRTL ? "right" : "left" }}
               className="w-full p-3 my-2 border rounded-md border-white/50 text-white"
             />
             <View className="w-full my-2 relative">
@@ -225,10 +231,11 @@ export default function AuthScreen() {
                   setRegisterForm((prev) => ({ ...prev, password: text }))
                 }
                 placeholderTextColor="gray"
-                className="w-full p-3 pr-10 border rounded-md border-white/50 text-white"
+                style={{ textAlign: isRTL ? "right" : "left" }}
+                className="w-full p-3 border rounded-md border-white/50 text-white"
               />
               <TouchableOpacity
-                className="absolute right-3 top-3"
+                className={`absolute top-3 ${isRTL ? "left-3" : "right-3"}`}
                 onPress={() => setShowRegisterPassword((prev) => !prev)}
               >
                 <Feather
@@ -250,10 +257,11 @@ export default function AuthScreen() {
                   }))
                 }
                 placeholderTextColor="gray"
-                className="w-full p-3 pr-10 border rounded-md border-white/50 text-white"
+                style={{ textAlign: isRTL ? "right" : "left" }}
+                className="w-full p-3 border rounded-md border-white/50 text-white"
               />
               <TouchableOpacity
-                className="absolute right-3 top-3"
+                className={`absolute top-3 ${isRTL ? "left-3" : "right-3"}`}
                 onPress={() => setShowConfirmPassword((prev) => !prev)}
               >
                 <Feather

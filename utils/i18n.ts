@@ -7,6 +7,7 @@ import ita from '../locales/ita.json';
 import deu from '../locales/deu.json';
 import hun from '../locales/hun.json';
 import esp from '../locales/esp.json'
+import * as SecureStore from "expo-secure-store";
 
 export const languages = {    
     en: { translation: en },
@@ -19,7 +20,37 @@ export const languages = {
 }
 
 
-i18next.use(initReactI18next) // bind react-i18next to the instance
+const languageDetector = {
+  type: "languageDetector" as const,
+  async: true,
+  detect: async (callback: (lng: string) => void) => {
+    try {
+      const storedLang = await SecureStore.getItemAsync("user-language");
+      if (storedLang) {
+        console.log("Detected stored language:", storedLang);
+        callback(storedLang);
+        return;
+      }
+    } catch (e) {
+      console.warn("Failed to load stored language", e);
+    }
+    callback("en"); // fallback if none stored
+  },
+  init: () => {},
+  cacheUserLanguage: async (lng: string) => {
+    try {
+      await SecureStore.setItemAsync("user-language", lng);
+      console.log("Saved language:", lng);
+    } catch (e) {
+      console.warn("Failed to save language", e);
+    }
+  },
+};
+
+
+i18next
+  .use(languageDetector) // use custom language detector
+  .use(initReactI18next) // bind react-i18next to the instance
   .init({
     lng: 'en', // default language
     fallbackLng: 'ara', // use arabic if detected lng is not available

@@ -17,7 +17,7 @@ export default function EditForm({ editableNutritionData, updateNutrientValue, c
       {(Object.keys(NUTRIENT_MAPPING) as NutrientKey[]).map(key => (
         <View key={key} className="flex-row justify-between items-center py-4 border-b border-gray-700 last:border-b-0">
           <View className="flex-row items-center">
-            <View className="mr-3">{NUTRIENT_MAPPING[key].icon}</View>
+            <View className="mr-3 h-6 w-6 items-center justify-center">{NUTRIENT_MAPPING[key].icon}</View>
             <Text className="text-white/90 font-medium text-base">{t(`nutrients.${NUTRIENT_MAPPING[key].display}`)}</Text>
           </View>
           <TextInput

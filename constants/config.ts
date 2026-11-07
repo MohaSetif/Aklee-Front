@@ -3,8 +3,8 @@
 
 const API_CONFIG = {
   development: {
-    API_URL: 'http://192.168.1.104:8000/api',
-    AI_URL: 'http://192.168.1.104:7000'
+    API_URL: 'http://192.168.0.14:8000/api',
+    AI_URL: 'http://192.168.0.14:7000'
   },
   production: {
     API_URL: 'http://ai-aklee.univ-setif.dz/api',

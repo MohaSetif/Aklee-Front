@@ -22,15 +22,26 @@ const NutrientBar = ({ nutrientKey, value }: { nutrientKey: NutrientKey; value: 
     <View className="mb-4">
       <View className="flex-row items-center justify-between mb-1">
         <View className="flex-row items-center">
-          <View className="mr-3">{icon}</View>
-          <Text className="text-gray-300 font-medium">{t(`nutrients.${display}`)}</Text>
+          <View className="mr-3 h-6 w-6 items-center justify-center">
+            {icon}
+          </View>
+          <Text className="text-gray-300 font-medium">
+            {t(`nutrients.${display}`)}
+          </Text>
         </View>
         <Text className="text-white font-medium">
           {value} {unit}
         </Text>
       </View>
+
       <View className="h-2 bg-background-lighter rounded-full overflow-hidden">
-        <View className="h-full rounded-full" style={{ width: `${percentage}%`, backgroundColor: getColor(percentage / 100) }} />
+        <View
+          className="h-full rounded-full"
+          style={{
+            width: `${percentage}%`,
+            backgroundColor: getColor(percentage / 100),
+          }}
+        />
       </View>
     </View>
   );
