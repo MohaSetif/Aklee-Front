@@ -1,5 +1,11 @@
 
-import React, { useCallback, useContext, useEffect, useState } from "react";
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
+
 import {
   View,
   Text,
@@ -8,15 +14,37 @@ import {
   ScrollView,
   ActivityIndicator,
   Alert,
+  StyleSheet,
+  StatusBar,
 } from "react-native";
+
 import { router } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 
 import AuthContext from "@/contexts/authContext";
-import { logout, addComment, getMyComments, deleteComment } from "@/utils/actions";
+import {
+  logout,
+  addComment,
+  getMyComments,
+  deleteComment,
+} from "@/utils/actions";
+
 import { Comment } from "@/constants/Comment";
+
+const COLORS = {
+  background: "#080F0C",
+  surface: "#101914",
+  surfaceLight: "#15221A",
+  primary: "#55D99A",
+  primaryBright: "#79E9B0",
+  text: "#F2F7F3",
+  secondary: "#91A197",
+  muted: "#5E7064",
+  divider: "#1D2B22",
+  danger: "#F17C7C",
+};
 
 export default function Profile() {
   const { t } = useTranslation();
@@ -29,6 +57,7 @@ export default function Profile() {
 
   const fetchComments = useCallback(async () => {
     setLoading(true);
+
     try {
       const userComments = await getMyComments();
       setComments(userComments);
@@ -40,11 +69,13 @@ export default function Profile() {
   }, [t]);
 
   const handleAddComment = async () => {
-    if (!commentText.trim()) return;
+    if (!commentText.trim() || submitting) return;
 
     setSubmitting(true);
+
     try {
-      const result = await addComment(commentText);
+      const result = await addComment(commentText.trim());
+
       if (result.success) {
         setCommentText("");
         await fetchComments();
@@ -59,7 +90,10 @@ export default function Profile() {
   const handleDeleteComment = async (id: number) => {
     try {
       const result = await deleteComment(id);
-      if (result.success) await fetchComments();
+
+      if (result.success) {
+        await fetchComments();
+      }
     } catch {
       Alert.alert(t("error.title"), t("error.deleteComment"));
     }
@@ -70,7 +104,10 @@ export default function Profile() {
       t("profile.logout.title"),
       t("profile.logout.message"),
       [
-        { text: t("profile.logout.cancel"), style: "cancel" },
+        {
+          text: t("profile.logout.cancel"),
+          style: "cancel",
+        },
         {
           text: t("profile.logout.confirm"),
           style: "destructive",
@@ -90,26 +127,38 @@ export default function Profile() {
 
   if (!user) {
     return (
-      <View className="flex-1 bg-[#080F0C] items-center justify-center px-8">
-        <View className="w-20 h-20 rounded-full bg-[#14231B] items-center justify-center mb-6">
-          <Ionicons name="person-outline" size={34} color="#55D99A" />
+      <View style={styles.notLoggedContainer}>
+        <StatusBar barStyle="light-content" />
+
+        <View style={styles.emptyIcon}>
+          <Ionicons
+            name="person-outline"
+            size={32}
+            color={COLORS.primary}
+          />
         </View>
 
-        <Text className="text-white text-2xl font-bold mb-2">
+        <Text style={styles.notLoggedTitle}>
           {t("profile.notLoggedIn.title")}
         </Text>
 
-        <Text className="text-gray-500 text-center mb-8">
+        <Text style={styles.notLoggedSubtitle}>
           {t("profile.notLoggedIn.subtitle")}
         </Text>
 
         <TouchableOpacity
           onPress={() => router.replace("/login")}
-          className="bg-[#22C982] rounded-2xl px-8 py-4"
+          style={styles.loginButton}
+          activeOpacity={0.8}
         >
-          <Text className="text-[#06110B] font-bold">
+          <Text style={styles.loginButtonText}>
             {t("profile.notLoggedIn.button")}
           </Text>
+          <Ionicons
+            name="arrow-forward"
+            size={17}
+            color={COLORS.background}
+          />
         </TouchableOpacity>
       </View>
     );
@@ -117,151 +166,185 @@ export default function Profile() {
 
   const userInitial = user.name?.charAt(0)?.toUpperCase() || "U";
 
+  const accountRows = [
+    {
+      icon: "person-outline" as const,
+      label: t("profile.name", { defaultValue: "Full name" }),
+      value: user.name,
+    },
+    {
+      icon: "mail-outline" as const,
+      label: t("profile.email", { defaultValue: "Email address" }),
+      value: user.email,
+    },
+  ];
+
   return (
-    <ScrollView
-      className="flex-1 bg-[#080F0C]"
-      showsVerticalScrollIndicator={false}
-      contentContainerStyle={{ paddingBottom: 50 }}
-    >
-      {/* HEADER */}
-      <View className="px-6 mb-12 pt-8">
-        <View className="flex-row justify-between items-center mb-10">
+    <View style={styles.container}>
+      <StatusBar
+        barStyle="light-content"
+        backgroundColor={COLORS.background}
+      />
+
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+      >
+        {/* HEADER */}
+
+        <View style={styles.header}>
           <View>
-            <Text className="text-white text-2xl font-bold">
+            <Text style={styles.eyebrow}>AKLEE / ACCOUNT</Text>
+            <Text style={styles.pageTitle}>
               {t("profile.title", { defaultValue: "My Profile" })}
             </Text>
           </View>
 
-          <View className="w-11 h-11 rounded-2xl bg-[#121E18] border border-[#26382E] items-center justify-center">
-            <Ionicons name="person-outline" size={21} color="#8AAB98" />
+          <View style={styles.headerIcon}>
+            <Ionicons
+              name="person-outline"
+              size={21}
+              color={COLORS.primary}
+            />
           </View>
         </View>
 
-        {/* PROFILE CARD */}
-        <View className="bg-[#101B15] rounded-[28px] p-6 border border-[#20362A] overflow-hidden">
+        {/* PROFILE IDENTITY */}
+
+        <View style={styles.identitySection}>
           <LinearGradient
-            colors={["rgba(34,201,130,0.13)", "transparent"]}
+            colors={["#1B4630", "#10241A", "#101914"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
-            style={{
-              position: "absolute",
-              width: 230,
-              height: 230,
-              top: -130,
-              left: -90,
-              borderRadius: 120,
-            }}
+            style={styles.avatar}
+          >
+            <Text style={styles.avatarText}>{userInitial}</Text>
+          </LinearGradient>
+
+          <View style={styles.identityInfo}>
+            <View style={styles.activeBadge}>
+              <View style={styles.activeDot} />
+              <Text style={styles.activeText}>
+                {t("profile.active", {
+                  defaultValue: "ACTIVE ACCOUNT",
+                }).toUpperCase()}
+              </Text>
+            </View>
+
+            <Text style={styles.userName} numberOfLines={1}>
+              {user.name}
+            </Text>
+
+            <Text style={styles.userEmail} numberOfLines={1}>
+              {user.email}
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.memberLine}>
+          <Ionicons
+            name="shield-checkmark-outline"
+            size={16}
+            color={COLORS.primary}
           />
-
-          <View className="flex-row items-center">
-            <View className="w-[76px] h-[76px] rounded-full bg-[#193E2B] border border-[#3C9668] items-center justify-center">
-              <Text className="text-[#7DF0B4] text-3xl font-bold">
-                {userInitial}
-              </Text>
-            </View>
-
-            <View className="flex-1 ml-4">
-              <Text className="text-white text-xl font-bold" numberOfLines={1}>
-                {user.name}
-              </Text>
-              <Text className="text-gray-400 text-sm mt-1" numberOfLines={1}>
-                {user.email}
-              </Text>
-
-              <View className="flex-row items-center mt-3">
-                <View className="w-2 h-2 rounded-full bg-[#4ADE91] mr-2" />
-                <Text className="text-[#69DDA0] text-xs font-medium">
-                  {t("profile.active", { defaultValue: "Active account" })}
-                </Text>
-              </View>
-            </View>
-          </View>
-
-          <View className="h-[1px] bg-[#26382E] my-6" />
-
-          <View className="flex-row justify-between items-center">
-            <View>
-              <Text className="text-gray-500 text-xs mb-1">
-                {t("profile.accountType", { defaultValue: "ACCOUNT TYPE" })}
-              </Text>
-              <Text className="text-white font-semibold">
-                {t("profile.member", { defaultValue: "Aklee Member" })}
-              </Text>
-            </View>
-
-            <View className="w-10 h-10 rounded-xl bg-[#193E2B] items-center justify-center">
-              <Ionicons name="shield-checkmark-outline" size={20} color="#55D99A" />
-            </View>
-          </View>
-        </View>
-
-        {/* ACCOUNT SECTION */}
-        <View className="mt-9">
-          <Text className="text-gray-500 text-xs font-bold tracking-[2px] mb-4">
-            {t("profile.account", { defaultValue: "ACCOUNT" }).toUpperCase()}
+          <Text style={styles.memberText}>
+            {t("profile.member", {
+              defaultValue: "Aklee Member",
+            })}
           </Text>
+          <View style={styles.memberDivider} />
+          <Text style={styles.memberLabel}>
+            {t("profile.accountType", {
+              defaultValue: "ACCOUNT TYPE",
+            }).toUpperCase()}
+          </Text>
+        </View>
 
-          <View className="bg-[#101B15] rounded-2xl border border-[#20362A] px-5">
-            <View className="flex-row items-center py-5">
-              <View className="w-10 h-10 rounded-xl bg-[#193E2B] items-center justify-center">
-                <Ionicons name="person-outline" size={19} color="#55D99A" />
-              </View>
-              <View className="flex-1 ml-4">
-                <Text className="text-gray-500 text-xs mb-1">
-                  {t("profile.name", { defaultValue: "Full name" })}
-                </Text>
-                <Text className="text-white font-medium">{user.name}</Text>
-              </View>
+        {/* ACCOUNT INFORMATION */}
+
+        <View style={styles.section}>
+          <View style={styles.sectionHeading}>
+            <View>
+              <Text style={styles.sectionEyebrow}>01 / PERSONAL</Text>
+              <Text style={styles.sectionTitle}>
+                {t("profile.account", {
+                  defaultValue: "Account",
+                })}
+              </Text>
             </View>
+          </View>
 
-            <View className="h-[1px] bg-[#26382E]" />
+          <View style={styles.accountContainer}>
+            {accountRows.map((item, index) => (
+              <View
+                key={item.label}
+                style={[
+                  styles.accountRow,
+                  index !== accountRows.length - 1 &&
+                    styles.accountRowBorder,
+                ]}
+              >
+                <View style={styles.accountIcon}>
+                  <Ionicons
+                    name={item.icon}
+                    size={19}
+                    color={COLORS.primary}
+                  />
+                </View>
 
-            <View className="flex-row items-center py-5">
-              <View className="w-10 h-10 rounded-xl bg-[#193E2B] items-center justify-center">
-                <Ionicons name="mail-outline" size={19} color="#55D99A" />
+                <View style={styles.accountInfo}>
+                  <Text style={styles.accountLabel}>
+                    {item.label}
+                  </Text>
+
+                  <Text style={styles.accountValue}>
+                    {item.value}
+                  </Text>
+                </View>
               </View>
-              <View className="flex-1 ml-4">
-                <Text className="text-gray-500 text-xs mb-1">
-                  {t("profile.email", { defaultValue: "Email address" })}
-                </Text>
-                <Text className="text-white font-medium">{user.email}</Text>
-              </View>
-            </View>
+            ))}
           </View>
         </View>
 
-        {/* FEEDBACK SECTION */}
-        <View className="mt-10">
-          <View className="flex-row items-center justify-between mb-4">
+        {/* FEEDBACK */}
+
+        <View style={styles.section}>
+          <View style={styles.sectionHeading}>
             <View>
-              <Text className="text-white text-xl font-bold">
+              <Text style={styles.sectionEyebrow}>02 / YOUR VOICE</Text>
+              <Text style={styles.sectionTitle}>
                 {t("profile.shareThoughts.title")}
               </Text>
-              <Text className="text-gray-500 text-sm mt-1">
+              <Text style={styles.sectionDescription}>
                 {t("profile.feedbackSubtitle", {
-                  defaultValue: "Help us make Aklee better.",
+                  defaultValue: "Your feedback helps us grow.",
                 })}
               </Text>
             </View>
 
-            <View className="w-11 h-11 rounded-2xl bg-[#193E2B] items-center justify-center">
-              <Ionicons name="chatbubble-ellipses-outline" size={21} color="#55D99A" />
+            <View style={styles.feedbackIcon}>
+              <Ionicons
+                name="chatbubble-ellipses-outline"
+                size={21}
+                color={COLORS.primary}
+              />
             </View>
           </View>
 
-          <View className="bg-[#101B15] rounded-2xl border border-[#20362A] p-4">
+          <View style={styles.feedbackContainer}>
             <TextInput
               value={commentText}
               onChangeText={setCommentText}
               placeholder={t("profile.shareThoughts.placeholder")}
-              placeholderTextColor="#65776B"
+              placeholderTextColor={COLORS.muted}
               multiline
+              maxLength={500}
               textAlignVertical="top"
-              className="text-white text-sm min-h-[110px]"
+              style={styles.textInput}
             />
 
-            <View className="flex-row justify-between items-center mt-3 pt-4 border-t border-[#26382E]">
-              <Text className="text-gray-600 text-xs">
+            <View style={styles.feedbackFooter}>
+              <Text style={styles.characterCount}>
                 {commentText.length}/500
               </Text>
 
@@ -269,60 +352,74 @@ export default function Profile() {
                 onPress={handleAddComment}
                 disabled={submitting || !commentText.trim()}
                 activeOpacity={0.8}
+                style={[
+                  styles.sendButton,
+                  (!commentText.trim() || submitting) &&
+                    styles.sendButtonDisabled,
+                ]}
               >
-                <LinearGradient
-                  colors={["#65E8A7", "#22C982"]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={{
-                    flexDirection: "row",
-                    alignItems: "center",
-                    paddingHorizontal: 18,
-                    paddingVertical: 11,
-                    borderRadius: 14,
-                    opacity: submitting || !commentText.trim() ? 0.45 : 1,
-                  }}
-                >
-                  {submitting ? (
-                    <ActivityIndicator size="small" color="#06110B" />
-                  ) : (
-                    <>
-                      <Text className="text-[#06110B] font-bold mr-2">
-                        {t("profile.send", { defaultValue: "Send feedback" })}
-                      </Text>
-                      <Ionicons name="arrow-forward" size={16} color="#06110B" />
-                    </>
-                  )}
-                </LinearGradient>
+                {submitting ? (
+                  <ActivityIndicator
+                    size="small"
+                    color={COLORS.background}
+                  />
+                ) : (
+                  <>
+                    <Text style={styles.sendButtonText}>
+                      {t("profile.send", {
+                        defaultValue: "Send feedback",
+                      })}
+                    </Text>
+                    <Ionicons
+                      name="arrow-up"
+                      size={17}
+                      color={COLORS.background}
+                    />
+                  </>
+                )}
               </TouchableOpacity>
             </View>
           </View>
         </View>
 
         {/* COMMENTS */}
-        <View className="mt-10 mb-4">
-          <View className="flex-row justify-between items-center mb-5">
+
+        <View style={styles.section}>
+          <View style={styles.commentsHeading}>
             <View>
-              <Text className="text-white text-xl font-bold">
+              <Text style={styles.sectionEyebrow}>03 / HISTORY</Text>
+              <Text style={styles.sectionTitle}>
                 {t("profile.comments.title")}
               </Text>
-              <Text className="text-gray-500 text-sm mt-1">
-                {comments.length} {t("profile.feedbackCount", { defaultValue: "entries" })}
+              <Text style={styles.sectionDescription}>
+                {comments.length}{" "}
+                {t("profile.feedbackCount", {
+                  defaultValue: "entries",
+                })}
               </Text>
             </View>
 
-            {loading && <ActivityIndicator color="#55D99A" size="small" />}
+            {loading && (
+              <ActivityIndicator
+                color={COLORS.primary}
+                size="small"
+              />
+            )}
           </View>
 
           {!loading && comments.length === 0 ? (
-            <View className="bg-[#101B15] rounded-2xl border border-[#20362A] py-10 px-6 items-center">
-              <View className="w-14 h-14 rounded-2xl bg-[#193E2B] items-center justify-center mb-4">
-                <Ionicons name="chatbox-outline" size={25} color="#55D99A" />
-              </View>
-              <Text className="text-white font-semibold text-base">
+            <View style={styles.emptyComments}>
+              <Ionicons
+                name="chatbox-ellipses-outline"
+                size={27}
+                color={COLORS.muted}
+              />
+
+              <Text style={styles.emptyCommentsTitle}>
                 {t("profile.comments.emptyTitle")}
               </Text>
-              <Text className="text-gray-500 text-sm text-center mt-2">
+
+              <Text style={styles.emptyCommentsSubtitle}>
                 {t("profile.comments.emptySubtitle")}
               </Text>
             </View>
@@ -330,24 +427,25 @@ export default function Profile() {
             comments.map((comment, index) => (
               <View
                 key={comment.id ?? index}
-                className="bg-[#101B15] rounded-2xl border border-[#20362A] p-5 mb-3"
+                style={styles.commentItem}
               >
-                <View className="flex-row justify-between items-center mb-4">
-                  <View className="flex-row items-center">
-                    <View className="w-9 h-9 rounded-full bg-[#193E2B] items-center justify-center">
-                      <Text className="text-[#7DF0B4] font-bold">
-                        {userInitial}
-                      </Text>
-                    </View>
+                <View style={styles.commentHeader}>
+                  <View style={styles.commentAvatar}>
+                    <Text style={styles.commentAvatarText}>
+                      {userInitial}
+                    </Text>
+                  </View>
 
-                    <View className="ml-3">
-                      <Text className="text-white text-sm font-semibold">
-                        {user.name}
-                      </Text>
-                      <Text className="text-gray-500 text-xs mt-1">
-                        {new Date(comment.created_at).toLocaleDateString()}
-                      </Text>
-                    </View>
+                  <View style={styles.commentMeta}>
+                    <Text style={styles.commentName}>
+                      {user.name}
+                    </Text>
+
+                    <Text style={styles.commentDate}>
+                      {new Date(
+                        comment.created_at
+                      ).toLocaleDateString()}
+                    </Text>
                   </View>
 
                   <TouchableOpacity
@@ -357,24 +455,33 @@ export default function Profile() {
                         t("profile.comments.deleteMessage"),
                         [
                           {
-                            text: t("profile.comments.deleteCancel"),
+                            text: t(
+                              "profile.comments.deleteCancel"
+                            ),
                             style: "cancel",
                           },
                           {
-                            text: t("profile.comments.deleteConfirm"),
+                            text: t(
+                              "profile.comments.deleteConfirm"
+                            ),
                             style: "destructive",
-                            onPress: () => handleDeleteComment(comment.id),
+                            onPress: () =>
+                              handleDeleteComment(comment.id),
                           },
                         ]
                       )
                     }
-                    className="w-9 h-9 rounded-xl bg-[#281A1B] items-center justify-center"
+                    style={styles.deleteButton}
                   >
-                    <Ionicons name="trash-outline" size={17} color="#F87171" />
+                    <Ionicons
+                      name="trash-outline"
+                      size={17}
+                      color={COLORS.danger}
+                    />
                   </TouchableOpacity>
                 </View>
 
-                <Text className="text-gray-300 text-sm leading-6">
+                <Text style={styles.commentText}>
                   {comment.text}
                 </Text>
               </View>
@@ -383,17 +490,480 @@ export default function Profile() {
         </View>
 
         {/* LOGOUT */}
+
         <TouchableOpacity
           onPress={handleLogout}
           activeOpacity={0.7}
-          className="flex-row items-center justify-center py-5 mt-5 border-t border-[#20362A]"
+          style={styles.logoutButton}
         >
-          <Ionicons name="log-out-outline" size={19} color="#F87171" />
-          <Text className="text-[#F87171] font-semibold ml-2">
+          <Ionicons
+            name="log-out-outline"
+            size={19}
+            color={COLORS.danger}
+          />
+
+          <Text style={styles.logoutText}>
             {t("profile.logout.confirm")}
           </Text>
+
+          <View style={{ flex: 1 }} />
+
+          <Ionicons
+            name="arrow-forward"
+            size={17}
+            color={COLORS.muted}
+          />
         </TouchableOpacity>
-      </View>
-    </ScrollView>
+
+        <Text style={styles.footerText}>
+          AKLEE · YOUR FOOD, YOUR WAY
+        </Text>
+      </ScrollView>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+  },
+
+  scrollContent: {
+    paddingHorizontal: 25,
+    paddingTop: 45,
+    paddingBottom: 45,
+  },
+
+  notLoggedContainer: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 35,
+  },
+
+  emptyIcon: {
+    width: 75,
+    height: 75,
+    borderRadius: 25,
+    backgroundColor: COLORS.surfaceLight,
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: 25,
+  },
+
+  notLoggedTitle: {
+    color: COLORS.text,
+    fontSize: 24,
+    fontWeight: "700",
+    marginBottom: 10,
+  },
+
+  notLoggedSubtitle: {
+    color: COLORS.secondary,
+    fontSize: 14,
+    textAlign: "center",
+    lineHeight: 22,
+    marginBottom: 28,
+  },
+
+  loginButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 10,
+    backgroundColor: COLORS.primary,
+    paddingHorizontal: 25,
+    paddingVertical: 15,
+    borderRadius: 13,
+  },
+
+  loginButtonText: {
+    color: COLORS.background,
+    fontWeight: "700",
+    fontSize: 14,
+  },
+
+  // HEADER
+
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 38,
+  },
+
+  eyebrow: {
+    fontSize: 10,
+    letterSpacing: 2.5,
+    color: COLORS.primary,
+    fontWeight: "700",
+    marginBottom: 9,
+  },
+
+  pageTitle: {
+    fontSize: 30,
+    color: COLORS.text,
+    fontWeight: "700",
+    letterSpacing: -1,
+  },
+
+  headerIcon: {
+    width: 43,
+    height: 43,
+    borderRadius: 15,
+    backgroundColor: COLORS.surface,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  // IDENTITY
+
+  identitySection: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 25,
+  },
+
+  avatar: {
+    width: 82,
+    height: 82,
+    borderRadius: 28,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: "#356448",
+  },
+
+  avatarText: {
+    fontSize: 34,
+    color: COLORS.primaryBright,
+    fontWeight: "700",
+  },
+
+  identityInfo: {
+    flex: 1,
+    marginLeft: 19,
+  },
+
+  activeBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 7,
+  },
+
+  activeDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: COLORS.primary,
+    marginRight: 7,
+  },
+
+  activeText: {
+    color: COLORS.primary,
+    fontSize: 9,
+    fontWeight: "700",
+    letterSpacing: 1.3,
+  },
+
+  userName: {
+    fontSize: 21,
+    color: COLORS.text,
+    fontWeight: "700",
+    letterSpacing: -0.5,
+  },
+
+  userEmail: {
+    color: COLORS.secondary,
+    fontSize: 12,
+    marginTop: 5,
+  },
+
+  memberLine: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 17,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: COLORS.divider,
+  },
+
+  memberText: {
+    color: COLORS.text,
+    fontSize: 12,
+    fontWeight: "600",
+    marginLeft: 9,
+  },
+
+  memberDivider: {
+    height: 13,
+    width: 1,
+    backgroundColor: COLORS.divider,
+    marginHorizontal: 13,
+  },
+
+  memberLabel: {
+    fontSize: 9,
+    letterSpacing: 1,
+    color: COLORS.muted,
+    fontWeight: "600",
+  },
+
+  // SECTIONS
+
+  section: {
+    marginTop: 42,
+  },
+
+  sectionHeading: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 20,
+  },
+
+  sectionEyebrow: {
+    color: COLORS.primary,
+    fontSize: 9,
+    fontWeight: "700",
+    letterSpacing: 2,
+    marginBottom: 8,
+  },
+
+  sectionTitle: {
+    color: COLORS.text,
+    fontSize: 23,
+    fontWeight: "700",
+    letterSpacing: -0.6,
+  },
+
+  sectionDescription: {
+    color: COLORS.secondary,
+    fontSize: 12,
+    marginTop: 7,
+  },
+
+  // ACCOUNT
+
+  accountContainer: {
+    backgroundColor: COLORS.surface,
+    borderRadius: 17,
+    paddingHorizontal: 17,
+  },
+
+  accountRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 19,
+  },
+
+  accountRowBorder: {
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.divider,
+  },
+
+  accountIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 13,
+    backgroundColor: COLORS.surfaceLight,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  accountInfo: {
+    flex: 1,
+    marginLeft: 14,
+  },
+
+  accountLabel: {
+    color: COLORS.muted,
+    fontSize: 11,
+    marginBottom: 5,
+  },
+
+  accountValue: {
+    color: COLORS.text,
+    fontSize: 14,
+    fontWeight: "600",
+  },
+
+  // FEEDBACK
+
+  feedbackIcon: {
+    width: 43,
+    height: 43,
+    borderRadius: 15,
+    backgroundColor: COLORS.surface,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  feedbackContainer: {
+    backgroundColor: COLORS.surface,
+    borderRadius: 17,
+    padding: 17,
+  },
+
+  textInput: {
+    color: COLORS.text,
+    fontSize: 14,
+    lineHeight: 23,
+    minHeight: 115,
+    paddingTop: 3,
+    paddingBottom: 12,
+  },
+
+  feedbackFooter: {
+    borderTopWidth: 1,
+    borderTopColor: COLORS.divider,
+    paddingTop: 15,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+
+  characterCount: {
+    color: COLORS.muted,
+    fontSize: 11,
+  },
+
+  sendButton: {
+    backgroundColor: COLORS.primary,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 9,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderRadius: 11,
+  },
+
+  sendButtonDisabled: {
+    opacity: 0.4,
+  },
+
+  sendButtonText: {
+    color: COLORS.background,
+    fontSize: 12,
+    fontWeight: "700",
+  },
+
+  // COMMENTS
+
+  commentsHeading: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 20,
+  },
+
+  emptyComments: {
+    backgroundColor: COLORS.surface,
+    borderRadius: 17,
+    paddingVertical: 35,
+    paddingHorizontal: 20,
+    alignItems: "center",
+  },
+
+  emptyCommentsTitle: {
+    color: COLORS.text,
+    fontSize: 14,
+    fontWeight: "600",
+    marginTop: 14,
+  },
+
+  emptyCommentsSubtitle: {
+    color: COLORS.secondary,
+    fontSize: 12,
+    textAlign: "center",
+    lineHeight: 19,
+    marginTop: 7,
+  },
+
+  commentItem: {
+    backgroundColor: COLORS.surface,
+    borderRadius: 16,
+    padding: 17,
+    marginBottom: 11,
+  },
+
+  commentHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 15,
+  },
+
+  commentAvatar: {
+    width: 37,
+    height: 37,
+    borderRadius: 13,
+    backgroundColor: COLORS.surfaceLight,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  commentAvatarText: {
+    color: COLORS.primary,
+    fontSize: 15,
+    fontWeight: "700",
+  },
+
+  commentMeta: {
+    flex: 1,
+    marginLeft: 11,
+  },
+
+  commentName: {
+    color: COLORS.text,
+    fontSize: 13,
+    fontWeight: "600",
+  },
+
+  commentDate: {
+    color: COLORS.muted,
+    fontSize: 10,
+    marginTop: 4,
+  },
+
+  deleteButton: {
+    width: 35,
+    height: 35,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  commentText: {
+    color: "#B5C2B9",
+    fontSize: 13,
+    lineHeight: 22,
+  },
+
+  // LOGOUT
+
+  logoutButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 20,
+    marginTop: 40,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.divider,
+    marginBottom: 40
+  },
+
+  logoutText: {
+    color: COLORS.danger,
+    fontSize: 13,
+    fontWeight: "600",
+    marginLeft: 11,
+  },
+
+  footerText: {
+    color: "#34443A",
+    fontSize: 9,
+    letterSpacing: 2,
+    textAlign: "center",
+    marginTop: 12,
+  },
+});

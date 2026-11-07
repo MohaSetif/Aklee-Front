@@ -118,7 +118,7 @@ export default function Hero({ user }: { user: any }) {
       />
 
       {/* Header */}
-      <View className="z-10 flex-row items-center justify-between px-6 pt-12">
+      <View className="z-10 flex-row items-center justify-between px-6 mb-12 pt-12">
         <View className="flex-row items-center">
           <LogoWhite w={39} h={39} />
         </View>

@@ -1,295 +1,377 @@
-import { View, Text, StyleSheet, TouchableOpacity, Dimensions, Animated, Easing } from 'react-native'
-import React, { useEffect, useRef } from 'react'
-import { MaterialCommunityIcons } from '@expo/vector-icons'
+
+import React, { useCallback, useEffect, useRef } from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Animated,
+  Easing,
+  Platform,
+} from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 interface ToastProps {
   text: string;
   status: number;
   onDismiss?: () => void;
-  position?: 'top' | 'bottom';
+  position?: "top" | "bottom";
   visible?: boolean;
   duration?: number;
 }
 
-const Toast = ({ 
-  text, 
-  status, 
+const Toast = ({
+  text,
+  status,
   onDismiss,
-  position = 'bottom',
+  position = "bottom",
   visible = true,
-  duration = 3000
+  duration = 3000,
 }: ToastProps) => {
-  // Animation values
   const opacity = useRef(new Animated.Value(0)).current;
-  const translateY = useRef(new Animated.Value(position === 'top' ? -20 : 20)).current;
-  const scale = useRef(new Animated.Value(0.9)).current;
-  
-  // Track if the toast is currently visible
+  const translateY = useRef(
+    new Animated.Value(position === "top" ? -25 : 25)
+  ).current;
+  const scale = useRef(new Animated.Value(0.96)).current;
+  const progress = useRef(new Animated.Value(100)).current;
+
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isVisible = useRef(false);
-  
-  // Handle auto-dismissal timer
-  const timerRef = useRef<NodeJS.Timeout>();
+  const onDismissRef = useRef(onDismiss);
 
   useEffect(() => {
-    // When visible prop changes
-    if (visible && !isVisible.current) {
-      // Show animation
-      isVisible.current = true;
-      Animated.parallel([
-        Animated.timing(opacity, {
-          toValue: 1,
-          duration: 300,
-          useNativeDriver: true,
-          easing: Easing.out(Easing.ease),
-        }),
-        Animated.timing(translateY, {
-          toValue: 0,
-          duration: 300,
-          useNativeDriver: true,
-          easing: Easing.out(Easing.back(1.5)),
-        }),
-        Animated.timing(scale, {
-          toValue: 1,
-          duration: 300,
-          useNativeDriver: true,
-          easing: Easing.out(Easing.ease),
-        }),
-      ]).start();
-      
-      // Set auto-dismiss timer
-      if (duration > 0) {
-        timerRef.current = setTimeout(() => {
-          handleDismiss();
-        }, duration);
-      }
-    } else if (!visible && isVisible.current) {
-      // Hide toast if visibility is turned off
-      handleDismiss();
-    }
-    
-    // Clean up timer on unmount
-    return () => {
-      if (timerRef.current) {
-        clearTimeout(timerRef.current);
-      }
-    };
-  }, [visible]);
+    onDismissRef.current = onDismiss;
+  }, [onDismiss]);
 
-  const handleDismiss = () => {
-    if (!isVisible.current) return;
-    
-    // Clear any existing timer
-    if (timerRef.current) {
-      clearTimeout(timerRef.current);
-    }
-    
-    // Hide animation
-    Animated.parallel([
-      Animated.timing(opacity, {
-        toValue: 0,
-        duration: 250,
-        useNativeDriver: true,
-        easing: Easing.in(Easing.ease),
-      }),
-      Animated.timing(translateY, {
-        toValue: position === 'top' ? -20 : 20,
-        duration: 250,
-        useNativeDriver: true,
-        easing: Easing.in(Easing.ease),
-      }),
-      Animated.timing(scale, {
-        toValue: 0.9,
-        duration: 250,
-        useNativeDriver: true,
-        easing: Easing.in(Easing.ease),
-      }),
-    ]).start(() => {
-      isVisible.current = false;
-      if (onDismiss) {
-        onDismiss();
-      }
-    });
-  };
-
-  // Don't render anything if not visible and animation has completed
-  if (!visible && !isVisible.current) return null;
-
-  // Determine toast type styling
   const isSuccess = status >= 200 && status < 300;
   const isWarning = status >= 300 && status < 400;
   const isError = status >= 400;
 
-  const getToastIcon = () => {
-    if (isSuccess) return 'check-circle-outline';
-    if (isWarning) return 'alert-circle-outline';
-    return 'close-circle-outline';
-  };
+  const toastColor = isSuccess
+    ? "#55D99A"
+    : isWarning
+      ? "#F5B942"
+      : "#F87171";
 
-  const getToastColor = () => {
-    if (isSuccess) return styles.successContainer;
-    if (isWarning) return styles.warningContainer;
-    return styles.errorContainer;
-  };
+  const toastBackground = isSuccess
+    ? "rgba(34, 201, 130, 0.10)"
+    : isWarning
+      ? "rgba(245, 185, 66, 0.10)"
+      : "rgba(248, 113, 113, 0.10)";
 
-  const getToastTitle = () => {
-    if (isSuccess) return 'Success';
-    if (isWarning) return 'Warning';
-    return 'Error';
-  };
+  const toastBorder = isSuccess
+    ? "rgba(85, 217, 154, 0.28)"
+    : isWarning
+      ? "rgba(245, 185, 66, 0.28)"
+      : "rgba(248, 113, 113, 0.28)";
 
-  const positionStyle = position === 'top' ? styles.topPosition : styles.bottomPosition;
+  const iconName = isSuccess
+    ? "check-circle-outline"
+    : isWarning
+      ? "alert-circle-outline"
+      : "close-circle-outline";
+
+  const title = isSuccess
+    ? "Success"
+    : isWarning
+      ? "Warning"
+      : "Something went wrong";
+
+  const handleDismiss = useCallback(() => {
+    if (!isVisible.current) return;
+
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+
+    isVisible.current = false;
+
+    Animated.parallel([
+      Animated.timing(opacity, {
+        toValue: 0,
+        duration: 220,
+        useNativeDriver: true,
+        easing: Easing.in(Easing.ease),
+      }),
+      Animated.timing(translateY, {
+        toValue: position === "top" ? -25 : 25,
+        duration: 220,
+        useNativeDriver: true,
+        easing: Easing.in(Easing.ease),
+      }),
+      Animated.timing(scale, {
+        toValue: 0.96,
+        duration: 220,
+        useNativeDriver: true,
+      }),
+    ]).start(({ finished }) => {
+      if (finished) {
+        onDismissRef.current?.();
+      }
+    });
+  }, [opacity, translateY, scale, position]);
+
+  useEffect(() => {
+    if (!visible) {
+      if (isVisible.current) {
+        handleDismiss();
+      }
+      return;
+    }
+
+    isVisible.current = true;
+
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+
+    opacity.setValue(0);
+    translateY.setValue(position === "top" ? -25 : 25);
+    scale.setValue(0.96);
+    progress.setValue(100);
+
+    Animated.parallel([
+      Animated.timing(opacity, {
+        toValue: 1,
+        duration: 300,
+        useNativeDriver: true,
+        easing: Easing.out(Easing.ease),
+      }),
+      Animated.spring(translateY, {
+        toValue: 0,
+        useNativeDriver: true,
+        damping: 16,
+        stiffness: 130,
+        mass: 0.8,
+      }),
+      Animated.spring(scale, {
+        toValue: 1,
+        useNativeDriver: true,
+        damping: 16,
+        stiffness: 130,
+      }),
+    ]).start();
+
+    if (duration > 0) {
+      Animated.timing(progress, {
+        toValue: 0,
+        duration,
+        useNativeDriver: false,
+        easing: Easing.linear,
+      }).start();
+
+      timerRef.current = setTimeout(() => {
+        handleDismiss();
+      }, duration);
+    }
+
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, [
+    visible,
+    duration,
+    position,
+    handleDismiss,
+    opacity,
+    translateY,
+    scale,
+    progress,
+  ]);
+
+  if (!visible && !isVisible.current) return null;
 
   return (
-    <View style={[styles.overlayContainer, positionStyle]}>
-      <Animated.View 
+    <View
+      pointerEvents="box-none"
+      style={[
+        styles.overlayContainer,
+        position === "top" ? styles.topPosition : styles.bottomPosition,
+      ]}
+    >
+      <Animated.View
         style={[
-          styles.container, 
-          getToastColor(),
+          styles.container,
           {
             opacity,
-            transform: [
-              { translateY },
-              { scale }
-            ]
-          }
+            transform: [{ translateY }, { scale }],
+            borderColor: toastBorder,
+          },
         ]}
       >
+        {/* STATUS ACCENT */}
+        <View
+          style={[
+            styles.topAccent,
+            { backgroundColor: toastColor },
+          ]}
+        />
+
+        {/* CONTENT */}
         <View style={styles.contentContainer}>
-          {/* Header with icon and title */}
           <View style={styles.header}>
-            <MaterialCommunityIcons 
-              name={getToastIcon()} 
-              size={20} 
-              color="#FFFFFF" 
-              style={styles.icon}
-            />
-            <Text style={styles.title}>
-              {getToastTitle()}
-            </Text>
-            <TouchableOpacity onPress={handleDismiss} style={styles.closeButton}>
-              <MaterialCommunityIcons 
-                name="close" 
-                size={18} 
-                color="#FFFFFF" 
+            {/* ICON */}
+            <View
+              style={[
+                styles.iconContainer,
+                { backgroundColor: toastBackground },
+              ]}
+            >
+              <MaterialCommunityIcons
+                name={iconName}
+                size={23}
+                color={toastColor}
+              />
+            </View>
+
+            {/* TITLE AND MESSAGE */}
+            <View style={styles.textContainer}>
+              <Text style={styles.title}>{title}</Text>
+
+              <Text style={styles.message}>
+                {text}
+              </Text>
+            </View>
+
+            {/* CLOSE BUTTON */}
+            <TouchableOpacity
+              onPress={handleDismiss}
+              activeOpacity={0.7}
+              style={styles.closeButton}
+            >
+              <MaterialCommunityIcons
+                name="close"
+                size={19}
+                color="#82968A"
               />
             </TouchableOpacity>
           </View>
-          
-          {/* Toast message */}
-          <Text style={styles.message}>
-            {text}
-          </Text>
         </View>
-        
-        {/* Progress indicator */}
-        <ProgressBar duration={duration} isVisible={isVisible.current} />
-      </Animated.View>
-    </View>
-  )
-}
 
-// Progress indicator component
-const ProgressBar = ({ duration, isVisible }: { duration: number, isVisible: boolean }) => {
-  const width = useRef(new Animated.Value(100)).current;
-  
-  useEffect(() => {
-    if (isVisible && duration > 0) {
-      // Reset to full width
-      width.setValue(100);
-      
-      // Animate to 0 width over duration
-      Animated.timing(width, {
-        toValue: 0,
-        duration: duration,
-        useNativeDriver: false,
-        easing: Easing.linear
-      }).start();
-    }
-  }, [isVisible, duration]);
-  
-  return (
-    <View>
-      <Animated.View 
-        style={[
-          {
-            width: width.interpolate({
-              inputRange: [0, 100],
-              outputRange: ['0%', '100%']
-            })
-          }
-        ]} 
-      />
+        {/* PROGRESS BAR */}
+        {duration > 0 && (
+          <View style={styles.progressTrack}>
+            <Animated.View
+              style={[
+                styles.progressFill,
+                {
+                  backgroundColor: toastColor,
+                  width: progress.interpolate({
+                    inputRange: [0, 100],
+                    outputRange: ["0%", "100%"],
+                  }),
+                },
+              ]}
+            />
+          </View>
+        )}
+      </Animated.View>
     </View>
   );
 };
 
-const { width } = Dimensions.get('window');
-
 const styles = StyleSheet.create({
   overlayContainer: {
-    position: 'absolute',
+    position: "absolute",
     left: 0,
     right: 0,
     zIndex: 9999,
-    alignItems: 'center',
+    elevation: 9999,
+    alignItems: "center",
     paddingHorizontal: 16,
+    pointerEvents: "box-none",
   },
+
   topPosition: {
-    top: 50,
+    top: Platform.OS === "ios" ? 58 : 25,
   },
+
   bottomPosition: {
-    bottom: 50,
+    bottom: Platform.OS === "ios" ? 45 : 30,
   },
+
   container: {
-    width: width - 32,
+    width: "100%",
     maxWidth: 500,
-    borderRadius: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
-    backgroundColor: '#212123', // gray-800
-    overflow: 'hidden'
+    borderRadius: 20,
+    backgroundColor: "#0D1711",
+    borderWidth: 1,
+    overflow: "hidden",
+
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.3,
+    shadowRadius: 18,
+    elevation: 10,
   },
-  successContainer: {
-    borderColor: '#10B981',
-    borderWidth: 1
+
+  topAccent: {
+    height: 2,
+    width: "100%",
+    opacity: 0.9,
   },
-  warningContainer: {
-    borderColor: '#F59E0B', // yellow-500
-    borderWidth: 1
-  },
-  errorContainer: {
-    borderColor: '#EF4444', // red-500
-    borderWidth: 1
-  },
+
   contentContainer: {
-    padding: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 15,
   },
+
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
+  iconContainer: {
+    width: 43,
+    height: 43,
+    borderRadius: 15,
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 12,
+  },
+
+  textContainer: {
+    flex: 1,
+    justifyContent: "center",
+  },
+
+  title: {
+    color: "#FFFFFF",
+    fontSize: 14,
+    fontWeight: "700",
     marginBottom: 4,
   },
-  icon: {
-    marginRight: 8,
-  },
-  title: {
-    color: '#FFFFFF',
-    fontWeight: 'bold',
-    flex: 1,
-    fontSize: 16,
-  },
+
   message: {
-    color: '#FFFFFF',
-    opacity: 0.9,
-    fontSize: 14,
-    paddingLeft: 28,
+    color: "#A8B9AE",
+    fontSize: 12,
+    lineHeight: 18,
   },
+
   closeButton: {
-    padding: 4,
-  }
+    width: 30,
+    height: 30,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+    marginLeft: 6,
+  },
+
+  progressTrack: {
+    height: 3,
+    width: "100%",
+    backgroundColor: "#1B2A20",
+  },
+
+  progressFill: {
+    height: 3,
+    borderRadius: 3,
+  },
 });
 
-export default Toast
+export default Toast;
