@@ -1,12 +1,19 @@
 import React from "react";
-import { View, Text, ActivityIndicator } from "react-native";
+import { View, Text } from "react-native";
+import GalaxyLoader from "@/components/GalaxyLoader"; // adjust path
 
-export default function LoadingOverlay({ processingStage }: { processingStage: string | null }) {
+export default function LoadingOverlay({
+  processingStage,
+}: {
+  processingStage: string | null;
+}) {
   return (
     <View className="absolute inset-0 bg-black/70 z-50 items-center justify-center">
       <View className="p-8 bg-background-dark rounded-2xl items-center shadow-xl">
-        <ActivityIndicator size="large" color="#54C392" />
-        <Text className="text-white text-lg mt-4 font-medium">{processingStage || "Processing..."}</Text>
+        <GalaxyLoader color="#54C392" size={68} />
+        <Text className="text-white text-lg mt-5 font-medium">
+          {processingStage || "Processing..."}
+        </Text>
       </View>
     </View>
   );
