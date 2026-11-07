@@ -132,7 +132,7 @@ export default function Gallery() {
   return (
     <View className="flex-1 bg-background-base">
       <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : "height"}>
-        <View className="flex-1 px-5 py-8 mt-12">
+        <View className="flex-1 px-5 py-8 mt-4">
           {loading && <LoadingOverlay processingStage={processingStage} />}
           <ScrollView ref={scrollViewRef} contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
             <GalleryHeader />
