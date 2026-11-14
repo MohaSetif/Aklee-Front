@@ -8,7 +8,6 @@ import {
   Animated,
   FlatList,
   Modal,
-  StatusBar,
 } from "react-native";
 import Svg, { Defs, RadialGradient, Stop, Circle } from "react-native-svg";
 import { LinearGradient } from "expo-linear-gradient";
@@ -20,8 +19,10 @@ import { useTranslation } from "react-i18next";
 import i18next from "@/utils/i18n";
 import { useT } from "@/constants/useT";
 import { LanguageKey, languages } from "@/constants/Languages";
+import { useTopGap } from "@/hooks/useTopGap";
 
 export default function Hero({ user }: { user: any }) {
+  const topGap = useTopGap();
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const translateYAnim = useRef(new Animated.Value(25)).current;
   const iconPulse = useRef(new Animated.Value(1)).current;
@@ -78,9 +79,10 @@ export default function Hero({ user }: { user: any }) {
   const currentLanguage = i18n.language.split("-")[0];
 
   return (
-    <View className="relative h-[440px] overflow-hidden bg-[#080F0C]">
-      <StatusBar barStyle="light-content" />
-
+    <View
+      style={{ minHeight: 440 + Math.max(0, topGap - 48) }}
+      className="relative overflow-hidden bg-[#080F0C]"
+    >
       {/* Background */}
       <Svg
         style={{
@@ -118,7 +120,10 @@ export default function Hero({ user }: { user: any }) {
       />
 
       {/* Header */}
-      <View className="z-10 flex-row items-center justify-between px-6 mb-12 pt-12">
+      <View
+        style={{ paddingTop: topGap }}
+        className="z-10 flex-row items-center justify-between px-6 mb-12"
+      >
         <View className="flex-row items-center">
           <LogoWhite w={39} h={39} />
         </View>
@@ -241,7 +246,6 @@ export default function Hero({ user }: { user: any }) {
         visible={visible}
         animationType="fade"
         transparent
-        statusBarTranslucent
         onRequestClose={() => setVisible(false)}
       >
         <Pressable

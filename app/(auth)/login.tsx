@@ -26,6 +26,7 @@ import {
 import LogoWhite from "@/assets/images/svg/LogoWhite";
 import { useToast } from "@/contexts/toastContext";
 import { useTranslation } from "react-i18next";
+import { useTopGap } from "@/hooks/useTopGap";
 
 // FIELD COMPONENT — kept outside AuthScreen to preserve TextInput focus
 type FieldProps = {
@@ -104,6 +105,7 @@ export default function AuthScreen() {
   const router = useRouter();
   const { t, i18n } = useTranslation();
   const { showToast } = useToast();
+  const topGap = useTopGap();
 
   const [mode, setMode] = useState<"login" | "register">("login");
   const [loading, setLoading] = useState("");
@@ -304,7 +306,7 @@ export default function AuthScreen() {
       <View
         style={{
           position: "absolute",
-          top: Platform.OS === "ios" ? 58 : 20,
+          top: topGap,
           left: 25,
           zIndex: 20,
         }}
@@ -339,7 +341,7 @@ export default function AuthScreen() {
           flexGrow: 1,
           justifyContent: "center",
           paddingHorizontal: 25,
-          paddingTop: 105,
+          paddingTop: topGap + 20,
           paddingBottom: 45,
         }}
         keyboardShouldPersistTaps="handled"

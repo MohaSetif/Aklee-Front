@@ -6,7 +6,7 @@ export default function GalleryHeader() {
   const t = useT();
 
   return (
-    <View className="mb-9 mt-12">
+    <View className="mb-9">
       <Text
         className="text-[10px] font-bold mb-[9px]"
         style={{

@@ -15,13 +15,13 @@ import {
   ActivityIndicator,
   Alert,
   StyleSheet,
-  StatusBar,
 } from "react-native";
 
 import { router } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
+import { useTopGap } from "@/hooks/useTopGap";
 
 import AuthContext from "@/contexts/authContext";
 import {
@@ -48,6 +48,7 @@ const COLORS = {
 
 export default function Profile() {
   const { t } = useTranslation();
+  const topGap = useTopGap();
   const { user, setUser } = useContext(AuthContext)!;
 
   const [commentText, setCommentText] = useState("");
@@ -127,9 +128,7 @@ export default function Profile() {
 
   if (!user) {
     return (
-      <View style={styles.notLoggedContainer}>
-        <StatusBar barStyle="light-content" />
-
+      <View style={[styles.notLoggedContainer, { paddingTop: topGap }]}>
         <View style={styles.emptyIcon}>
           <Ionicons
             name="person-outline"
@@ -181,14 +180,9 @@ export default function Profile() {
 
   return (
     <View style={styles.container}>
-      <StatusBar
-        barStyle="light-content"
-        backgroundColor={COLORS.background}
-      />
-
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, { paddingTop: topGap }]}
       >
         {/* HEADER */}
 
@@ -531,7 +525,7 @@ const styles = StyleSheet.create({
 
   scrollContent: {
     paddingHorizontal: 20,
-    paddingTop: 45,
+    paddingTop: 0,
     paddingBottom: 45,
   },
 

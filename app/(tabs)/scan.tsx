@@ -7,9 +7,11 @@ import * as MediaLibrary from 'expo-media-library';
 import { useRouter } from "expo-router";
 import { useIsFocused } from "@react-navigation/native";
 import { useTranslation } from "react-i18next";
+import { useTopGap } from "@/hooks/useTopGap";
 
 export default function Scan() {
   const { t } = useTranslation();
+  const topGap = useTopGap();
   const [facing, setFacing] = useState<CameraType>('back');
   const [permission, requestPermission] = useCameraPermissions();
   const cameraRef = useRef(null);
@@ -29,7 +31,7 @@ export default function Scan() {
   if (!permission) return <View />;
   if (!permission.granted) {
     return (
-      <View className="flex-1 items-center justify-center bg-background-base px-4">
+      <View className="flex-1 items-center justify-center bg-background-base px-4" style={{ paddingTop: topGap }}>
         <Text className="text-lg text-gray-400 mb-4 text-center">
           {t("scan.permissionMessage", {
             defaultValue: "We need your permission to show the camera",

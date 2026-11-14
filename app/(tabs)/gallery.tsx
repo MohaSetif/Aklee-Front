@@ -13,8 +13,10 @@ import NutriScoreResults from "@/components/gallery/NutriScoreResults";
 import LoadingOverlay from "@/components/gallery/LoadingOverlay";
 import HowItWorks from "@/components/gallery/HowItWorks";
 import { useT } from "@/constants/useT";
+import { useTopGap } from "@/hooks/useTopGap";
 
 export default function Gallery() {
+  const topGap = useTopGap();
   const scrollViewRef = useRef<ScrollView>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -132,9 +134,9 @@ export default function Gallery() {
   return (
     <View className="flex-1 bg-background-base">
       <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : "height"}>
-        <View className="flex-1 px-5 py-8 mt-4">
+        <View className="flex-1 px-5" style={{ paddingTop: topGap }}>
           {loading && <LoadingOverlay processingStage={processingStage} />}
-          <ScrollView ref={scrollViewRef} contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
+          <ScrollView ref={scrollViewRef} contentContainerStyle={{ paddingBottom: 60 }} showsVerticalScrollIndicator={false}>
             <GalleryHeader />
 
             <ImagePickerSection selectedImage={selectedImage} onPickImage={pickImage} onRemoveImage={() => setSelectedImage(null)} />
