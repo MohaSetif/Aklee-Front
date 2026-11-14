@@ -134,7 +134,7 @@ export default function CTA() {
               color="#79DDA9"
             />
             <Text className="text-[#91B9A0] text-[10px] font-semibold tracking-wider ml-2">
-              AI-POWERED FOOD INTELLIGENCE
+              {t("cta.footer", { defaultValue: "AI-POWERED FOOD INTELLIGENCE" })}
             </Text>
           </View>
         </LinearGradient>

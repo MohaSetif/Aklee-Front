@@ -10,6 +10,8 @@ import {
   Platform,
 } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
+import { useTranslation } from "react-i18next";
 
 interface ToastProps {
   text: string;
@@ -45,7 +47,6 @@ const Toast = ({
 
   const isSuccess = status >= 200 && status < 300;
   const isWarning = status >= 300 && status < 400;
-  const isError = status >= 400;
 
   const toastColor = isSuccess
     ? "#55D99A"
@@ -59,23 +60,19 @@ const Toast = ({
       ? "rgba(245, 185, 66, 0.10)"
       : "rgba(248, 113, 113, 0.10)";
 
-  const toastBorder = isSuccess
-    ? "rgba(85, 217, 154, 0.28)"
-    : isWarning
-      ? "rgba(245, 185, 66, 0.28)"
-      : "rgba(248, 113, 113, 0.28)";
-
   const iconName = isSuccess
     ? "check-circle-outline"
     : isWarning
       ? "alert-circle-outline"
       : "close-circle-outline";
 
+  const { t } = useTranslation();
+
   const title = isSuccess
-    ? "Success"
+    ? t("toast.success", { defaultValue: "Success" })
     : isWarning
-      ? "Warning"
-      : "Something went wrong";
+      ? t("toast.warning", { defaultValue: "Warning" })
+      : t("toast.error", { defaultValue: "Something went wrong" });
 
   const handleDismiss = useCallback(() => {
     if (!isVisible.current) return;
@@ -195,21 +192,28 @@ const Toast = ({
       ]}
     >
       <Animated.View
-        style={[
-          styles.container,
-          {
-            opacity,
-            transform: [{ translateY }, { scale }],
-            borderColor: toastBorder,
-          },
-        ]}
-      >
-        {/* STATUS ACCENT */}
-        <View
-          style={[
-            styles.topAccent,
-            { backgroundColor: toastColor },
+      style={[
+        styles.container,
+        {
+          opacity,
+          borderWidth: 1,
+          borderColor: `${toastColor}55`, // subtle 33% opacity
+          transform: [{ translateY }, { scale }],
+        },
+      ]}
+    >
+        {/* SOFT FADED TOP ACCENT */}
+        <LinearGradient
+          colors={[
+            "transparent",
+            toastColor,
+            toastColor,
+            "transparent",
           ]}
+          locations={[0, 0.3, 0.7, 1]}
+          start={{ x: 0, y: 0.5 }}
+          end={{ x: 1, y: 0.5 }}
+          style={styles.topAccent}
         />
 
         {/* CONTENT */}
@@ -300,9 +304,7 @@ const styles = StyleSheet.create({
     maxWidth: 500,
     borderRadius: 20,
     backgroundColor: "#0D1711",
-    borderWidth: 1,
     overflow: "hidden",
-
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.3,

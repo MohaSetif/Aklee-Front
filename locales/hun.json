@@ -75,7 +75,17 @@
       "deleteMessage": "Biztosan törölni szeretnéd ezt a hozzászólást?",
       "deleteCancel": "Mégse",
       "deleteConfirm": "Törlés"
-    }
+    },
+    "title": "Profilom",
+    "name": "Teljes név",
+    "email": "E-mail cím",
+    "active": "Aktív fiók",
+    "member": "Aklee tag",
+    "accountType": "Fiók típusa",
+    "account": "Fiók",
+    "feedbackSubtitle": "Visszajelzésed segít a fejlődésben.",
+    "send": "Visszajelzés küldése",
+    "feedbackCount": "bejegyzés"
   },
   "auth": {
     "login": "Bejelentkezés",
@@ -87,18 +97,36 @@
     "loading": {
       "login": "Bejelentkezés...",
       "register": "Regisztráció folyamatban..."
-    }
+    },
+    "validation": "Kérjük, tölts ki minden mezőt.",
+    "passwordMismatch": "A jelszavak nem egyeznek.",
+    "welcome": "Üdv újra itt.",
+    "join": "Csatlakozz az Aklee-hoz.",
+    "loginSubtitle": "A jó étel egy kis inspirációval kezdődik.",
+    "registerSubtitle": "Az okosabb étkezési döntésekhez vezető utad itt kezdődik.",
+    "loginDetails": "Add meg adataidat a folytatáshoz.",
+    "registerDetails": "Hozd létre Aklee fiókodat.",
+    "secure": "Adataid privátak és biztonságosak maradnak."
   },
   "galleryHeader": {
     "subtitle": "Táplálkozási címkék elemzése mesterséges intelligenciával"
   },
   "imagePicker": {
     "noImage": "Nincs kép kiválasztva",
-    "selectButton": "Kép kiválasztása"
+    "selectButton": "Kép kiválasztása",
+    "imageReady": "KÉP KÉSZ",
+    "imageSelected": "Kép sikeresen kiválasztva",
+    "instructions": "Válassz ki egy ételfotót a tápértékadatok felfedezéséhez"
   },
   "editForm": {
     "title": "Táplálkozási értékek szerkesztése eltérés esetén",
-    "calculateButton": "Nutri-Score kiszámítása"
+    "calculateButton": "Nutri-Score kiszámítása",
+    "eyebrow": "TÁPÉRTÉK ADATOK",
+    "subtitle": "Módosítsd a tápértékeket az elemzés pontosításához.",
+    "breakdown": "Tápanyag-lebontás",
+    "values": "ÉRTÉKEK",
+    "per100g": "100 grammonként",
+    "reviewNote": "Ellenőrizd az értékeket a számítás előtt"
   },
   "nutriScoreResults": {
     "title": "Nutri-Score eredmény",
@@ -116,14 +144,18 @@
     },
     "step3": {
       "text": "Azonnal megkapod a Nutri-Score értékelést"
-    }
+    },
+    "eyebrow": "A FOLYAMAT"
   },
   "loading": {
     "analyzingImage": "Kép elemzése...",
-    "calculatingScore": "Pontszám számítása..."
+    "calculatingScore": "Pontszám számítása...",
+    "processing": "Feldolgozás..."
   },
   "nutrientBars": {
-    "nutritionBreakdown": "Tápanyag-eloszlás"
+    "nutritionBreakdown": "Tápanyag-eloszlás",
+    "eyebrow": "ELEMZÉS",
+    "note": "A sávok a beállított maximális skálához viszonyított értékeket mutatják, nem az ajánlott napi bevitelt."
   },
   "gallery": {
     "permissionRequiredTitle": "Engedély szükséges",
@@ -153,5 +185,47 @@
     "C": "Átlagos tápérték",
     "D": "Gyenge tápérték, ne fogyaszd gyakran",
     "E": "Kedvezőtlen tápérték, kerüld a fogyasztását!"
+  },
+  "common": {
+    "back": "Vissza",
+    "noImage": "Nincs kép",
+    "step": "Lépés",
+    "close": "Bezárás"
+  },
+  "error": {
+    "title": "Hiba",
+    "loadComments": "Nem sikerült betölteni a hozzászólásokat",
+    "addComment": "Nem sikerült hozzáadni a hozzászólást",
+    "deleteComment": "Nem sikerült törölni a hozzászólást"
+  },
+  "toast": {
+    "success": "Sikeres",
+    "warning": "Figyelmeztetés",
+    "error": "Valami hiba történt"
+  },
+  "hero": {
+    "eyebrow": "MI-ALAPÚ ÉLELMISZER-INTELLIGENCIA",
+    "scanSubtitle": "Tudd meg, mi van az ételedben"
+  },
+  "languageModal": {
+    "title": "Nyelv kiválasztása",
+    "subtitle": "Válaszd ki a kívánt nyelvet"
+  },
+  "features": {
+    "eyebrow": "AZ AKLEE ÉLMÉNY",
+    "title": "Okosabb döntések,",
+    "titleHighlight": "minden egyes nap.",
+    "subtitle": "Fedezd fel az eszközöket, amelyek segítenek megérteni az ételeidet és jobb döntéseket hozni."
+  },
+  "cta": {
+    "footer": "MI-ALAPÚ ÉLELMISZER-INTELLIGENCIA"
+  },
+  "scan": {
+    "permissionMessage": "Engedélyre van szükségünk a kamera megjelenítéséhez",
+    "grantPermission": "Engedély megadása",
+    "mediaPermission": "Engedély szükséges a médiatárhoz való hozzáféréshez!"
+  },
+  "gradeBadge": {
+    "eyebrow": "TÁPLÁLKOZÁSI ÉRTÉKELÉS"
   }
 }

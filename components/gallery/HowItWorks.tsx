@@ -68,7 +68,7 @@ export default function HowItWorks() {
             marginBottom: 9,
           }}
         >
-          THE PROCESS
+          {t("galleryHowItWorks.eyebrow", { defaultValue: "THE PROCESS" })}
         </Text>
 
         <Text

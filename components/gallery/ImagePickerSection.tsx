@@ -71,7 +71,9 @@ export default function ImagePickerSection({
               letterSpacing: 1.2,
             }}
           >
-            {selectedImage ? "IMAGE READY" : "NUTRISCAN"}
+            {selectedImage
+              ? t("imagePicker.imageReady", { defaultValue: "IMAGE READY" })
+              : "NUTRISCAN"}
           </Text>
         </View>
       </View>
@@ -133,7 +135,9 @@ export default function ImagePickerSection({
                 marginLeft: 7,
               }}
             >
-              Image successfully selected
+              {t("imagePicker.imageSelected", {
+                defaultValue: "Image successfully selected",
+              })}
             </Text>
           </View>
 
@@ -237,7 +241,9 @@ export default function ImagePickerSection({
               marginBottom: 23,
             }}
           >
-            Select a food photo to discover its nutritional information
+            {t("imagePicker.instructions", {
+              defaultValue: "Select a food photo to discover its nutritional information",
+            })}
           </Text>
 
           {/* Select button */}

@@ -59,7 +59,7 @@ export default function EditForm({
             marginBottom: 9,
           }}
         >
-          NUTRITION DATA
+          {t("editForm.eyebrow", { defaultValue: "NUTRITION DATA" })}
         </Text>
 
         <Text
@@ -81,7 +81,9 @@ export default function EditForm({
             marginTop: 7,
           }}
         >
-          Adjust the nutritional values to refine your analysis.
+          {t("editForm.subtitle", {
+            defaultValue: "Adjust the nutritional values to refine your analysis.",
+          })}
         </Text>
       </View>
 
@@ -125,7 +127,7 @@ export default function EditForm({
                 marginLeft: 9,
               }}
             >
-              Nutrient breakdown
+              {t("editForm.breakdown", { defaultValue: "Nutrient breakdown" })}
             </Text>
           </View>
 
@@ -137,7 +139,7 @@ export default function EditForm({
               letterSpacing: 1,
             }}
           >
-            {nutrients.length} VALUES
+            {nutrients.length} {t("editForm.values", { defaultValue: "VALUES" })}
           </Text>
         </View>
 
@@ -200,7 +202,7 @@ export default function EditForm({
                     marginTop: 3,
                   }}
                 >
-                  Per 100g
+                  {t("editForm.per100g", { defaultValue: "Per 100g" })}
                 </Text>
               </View>
             </View>
@@ -319,7 +321,9 @@ export default function EditForm({
               marginLeft: 6,
             }}
           >
-            Review your values before calculating
+            {t("editForm.reviewNote", {
+              defaultValue: "Review your values before calculating",
+            })}
           </Text>
         </View>
       </View>

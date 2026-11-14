@@ -498,10 +498,10 @@ export default function AuthScreen() {
 
             <Text className="text-[#718177] text-xs mb-5">
               {mode === "login"
-                ? t("auth.loginSubtitle", {
+                ? t("auth.loginDetails", {
                     defaultValue: "Enter your details to continue.",
                   })
-                : t("auth.registerSubtitle", {
+                : t("auth.registerDetails", {
                     defaultValue: "Create your Aklee account.",
                   })}
             </Text>

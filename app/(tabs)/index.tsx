@@ -29,7 +29,7 @@ export default function HomeScreen() {
   }, []);
 
   return (
-    <ScrollView className="flex-1 mt-4 bg-background-base" showsVerticalScrollIndicator={false}>
+    <ScrollView className="flex-1 bg-background-base" showsVerticalScrollIndicator={false}>
       <Hero user={auth.user} />
       <Features fadeAnim={fadeAnim} translateYAnim={translateYAnim} />
       <HowItWorks />

@@ -6,17 +6,17 @@
     "subtitle": "Simple steps to decode your nutrition"
   },
   "cards": {
-    "1":{
+    "1": {
       "title": "Smart Label Recognition",
       "text": "Point your camera at any nutrition label, and our AI analyzes the ingredients to help you make informed food choices.",
       "icon": "food-variant"
-    }, 
-    "2":{
+    },
+    "2": {
       "title": "Health Insights",
       "text": "Get personalized recommendations and health insights based on your dietary preferences, restrictions, and nutritional goals.",
       "icon": "chart-bar"
-    },  
-    "3":{
+    },
+    "3": {
       "title": "User Feedback",
       "text": "Share your experience, rate your meals, and help us improve the system with valuable user feedback.",
       "icon": "star"
@@ -75,7 +75,17 @@
       "deleteMessage": "Are you sure you want to delete this comment?",
       "deleteCancel": "Cancel",
       "deleteConfirm": "Delete"
-    }
+    },
+    "title": "My Profile",
+    "name": "Full name",
+    "email": "Email address",
+    "active": "Active Account",
+    "member": "Aklee Member",
+    "accountType": "Account Type",
+    "account": "Account",
+    "feedbackSubtitle": "Your feedback helps us grow.",
+    "send": "Send feedback",
+    "feedbackCount": "entries"
   },
   "auth": {
     "login": "Login",
@@ -87,18 +97,36 @@
     "loading": {
       "login": "Logging in...",
       "register": "Registering..."
-    }
+    },
+    "validation": "Please fill in all fields.",
+    "passwordMismatch": "Passwords do not match.",
+    "welcome": "Welcome back.",
+    "join": "Join Aklee.",
+    "loginSubtitle": "Good food starts with a little inspiration.",
+    "registerSubtitle": "Your journey to smarter food choices starts here.",
+    "loginDetails": "Enter your details to continue.",
+    "registerDetails": "Create your Aklee account.",
+    "secure": "Your information stays private and secure."
   },
   "galleryHeader": {
     "subtitle": "Analyze nutrition labels with AI"
   },
   "imagePicker": {
     "noImage": "No image selected",
-    "selectButton": "Select Image"
+    "selectButton": "Select Image",
+    "imageReady": "IMAGE READY",
+    "imageSelected": "Image successfully selected",
+    "instructions": "Select a food photo to discover its nutritional information"
   },
   "editForm": {
     "title": "Edit nutritional values in case of any mismatches",
-    "calculateButton": "Calculate Nutri-Score"
+    "calculateButton": "Calculate Nutri-Score",
+    "eyebrow": "NUTRITION DATA",
+    "subtitle": "Adjust the nutritional values to refine your analysis.",
+    "breakdown": "Nutrient breakdown",
+    "values": "VALUES",
+    "per100g": "Per 100g",
+    "reviewNote": "Review your values before calculating"
   },
   "nutriScoreResults": {
     "title": "Nutri-Score Result",
@@ -116,14 +144,18 @@
     },
     "step3": {
       "text": "Get your Nutri-Score rating instantly"
-    }
+    },
+    "eyebrow": "THE PROCESS"
   },
   "loading": {
     "analyzingImage": "Analyzing image...",
-    "calculatingScore": "Calculating score..."
+    "calculatingScore": "Calculating score...",
+    "processing": "Processing..."
   },
   "nutrientBars": {
-    "nutritionBreakdown": "Nutrition Breakdown"
+    "nutritionBreakdown": "Nutrition Breakdown",
+    "eyebrow": "ANALYSIS",
+    "note": "Bars represent values relative to their configured maximum scale, not recommended daily intake."
   },
   "gallery": {
     "permissionRequiredTitle": "Permission required",
@@ -153,5 +185,47 @@
     "C": "Average nutritional quality",
     "D": "Poor nutritional quality, do not eat it frequently",
     "E": "Unfavorable nutritional quality, avoid eating it!"
+  },
+  "common": {
+    "back": "Back",
+    "noImage": "No Image",
+    "step": "Step",
+    "close": "Close"
+  },
+  "error": {
+    "title": "Error",
+    "loadComments": "Failed to load comments",
+    "addComment": "Failed to add comment",
+    "deleteComment": "Failed to delete comment"
+  },
+  "toast": {
+    "success": "Success",
+    "warning": "Warning",
+    "error": "Something went wrong"
+  },
+  "hero": {
+    "eyebrow": "AI FOOD INTELLIGENCE",
+    "scanSubtitle": "Discover what's in your food"
+  },
+  "languageModal": {
+    "title": "Select Language",
+    "subtitle": "Choose your preferred language"
+  },
+  "features": {
+    "eyebrow": "THE AKLEE EXPERIENCE",
+    "title": "Smarter choices,",
+    "titleHighlight": "every single day.",
+    "subtitle": "Discover the tools that help you understand your food and make better decisions."
+  },
+  "cta": {
+    "footer": "AI-POWERED FOOD INTELLIGENCE"
+  },
+  "scan": {
+    "permissionMessage": "We need your permission to show the camera",
+    "grantPermission": "Grant Permission",
+    "mediaPermission": "Permission to access media library is required!"
+  },
+  "gradeBadge": {
+    "eyebrow": "NUTRITIONAL RATING"
   }
 }

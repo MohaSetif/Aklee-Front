@@ -232,7 +232,7 @@ export default function NutrientBars({ nutrients }: Props) {
               marginBottom: 8,
             }}
           >
-            ANALYSIS
+            {t("nutrientBars.eyebrow", { defaultValue: "ANALYSIS" })}
           </Text>
 
           <Text
@@ -300,8 +300,10 @@ export default function NutrientBars({ nutrients }: Props) {
             flex: 1,
           }}
         >
-          Bars represent values relative to their configured
-          maximum scale, not recommended daily intake.
+          {t("nutrientBars.note", {
+            defaultValue:
+              "Bars represent values relative to their configured maximum scale, not recommended daily intake.",
+          })}
         </Text>
       </View>
     </View>

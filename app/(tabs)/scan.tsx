@@ -6,8 +6,10 @@ import * as FileSystem from 'expo-file-system';
 import * as MediaLibrary from 'expo-media-library';
 import { useRouter } from "expo-router";
 import { useIsFocused } from "@react-navigation/native";
+import { useTranslation } from "react-i18next";
 
 export default function Scan() {
+  const { t } = useTranslation();
   const [facing, setFacing] = useState<CameraType>('back');
   const [permission, requestPermission] = useCameraPermissions();
   const cameraRef = useRef(null);
@@ -29,7 +31,9 @@ export default function Scan() {
     return (
       <View className="flex-1 items-center justify-center bg-background-base px-4">
         <Text className="text-lg text-gray-400 mb-4 text-center">
-          We need your permission to show the camera
+          {t("scan.permissionMessage", {
+            defaultValue: "We need your permission to show the camera",
+          })}
         </Text>
 
         <Pressable
@@ -37,7 +41,9 @@ export default function Scan() {
           className="bg-primary px-6 py-3 rounded-xl"
         >
           <Text className="text-white font-semibold text-base">
-            Grant Permission
+            {t("scan.grantPermission", {
+              defaultValue: "Grant Permission",
+            })}
           </Text>
         </Pressable>
       </View>
@@ -47,7 +53,11 @@ export default function Scan() {
   async function ensurePermissions() {
     const { status } = await MediaLibrary.requestPermissionsAsync();
     if (status !== 'granted') {
-      alert("Permission to access media library is required!");
+      alert(
+        t("scan.mediaPermission", {
+          defaultValue: "Permission to access media library is required!",
+        })
+      );
       return false;
     }
     return true;

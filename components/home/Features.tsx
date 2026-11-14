@@ -39,19 +39,21 @@ export default function Features({
           <View className="h-[2px] w-5 rounded-full bg-[#32D68B]" />
 
           <Text className="text-[10px] font-bold uppercase tracking-[2.5px] text-[#42D88D]">
-            THE AKLEE EXPERIENCE
+            {t("features.eyebrow", { defaultValue: "THE AKLEE EXPERIENCE" })}
           </Text>
         </View>
 
         <Text className="text-[27px] font-extrabold leading-[34px] tracking-[-0.8px] text-white">
-          Smarter choices,{"\n"}
+          {t("features.title", { defaultValue: "Smarter choices," })}{"\n"}
           <Text className="text-[#42D88D]">
-            every single day.
+            {t("features.titleHighlight", { defaultValue: "every single day." })}
           </Text>
         </Text>
 
         <Text className="mt-3 max-w-[300px] text-[14px] leading-[22px] text-[#91A49A]">
-          Discover the tools that help you understand your food and make better decisions.
+          {t("features.subtitle", {
+            defaultValue: "Discover the tools that help you understand your food and make better decisions.",
+          })}
         </Text>
       </View>
 

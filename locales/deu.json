@@ -75,7 +75,17 @@
       "deleteMessage": "Bist du sicher, dass du diesen Kommentar löschen möchtest?",
       "deleteCancel": "Abbrechen",
       "deleteConfirm": "Löschen"
-    }
+    },
+    "title": "Mein Profil",
+    "name": "Vollständiger Name",
+    "email": "E-Mail-Adresse",
+    "active": "Aktives Konto",
+    "member": "Aklee-Mitglied",
+    "accountType": "Kontotyp",
+    "account": "Konto",
+    "feedbackSubtitle": "Dein Feedback hilft uns zu wachsen.",
+    "send": "Feedback senden",
+    "feedbackCount": "Einträge"
   },
   "auth": {
     "login": "Einloggen",
@@ -87,18 +97,36 @@
     "loading": {
       "login": "Einloggen...",
       "register": "Registrieren..."
-    }
+    },
+    "validation": "Bitte fülle alle Felder aus.",
+    "passwordMismatch": "Passwörter stimmen nicht überein.",
+    "welcome": "Willkommen zurück.",
+    "join": "Tritt Aklee bei.",
+    "loginSubtitle": "Gutes Essen beginnt mit ein wenig Inspiration.",
+    "registerSubtitle": "Deine Reise zu bewussterer Ernährung beginnt hier.",
+    "loginDetails": "Gib deine Daten ein, um fortzufahren.",
+    "registerDetails": "Erstelle dein Aklee-Konto.",
+    "secure": "Deine Daten bleiben privat und sicher."
   },
   "galleryHeader": {
     "subtitle": "Nährwertangaben mit KI analysieren"
   },
   "imagePicker": {
     "noImage": "Kein Bild ausgewählt",
-    "selectButton": "Bild auswählen"
+    "selectButton": "Bild auswählen",
+    "imageReady": "BILD BEREIT",
+    "imageSelected": "Bild erfolgreich ausgewählt",
+    "instructions": "Wähle ein Essensfoto aus, um dessen Nährwertinformationen zu entdecken"
   },
   "editForm": {
     "title": "Bearbeite die Nährwertangaben bei Abweichungen",
-    "calculateButton": "Nutri-Score berechnen"
+    "calculateButton": "Nutri-Score berechnen",
+    "eyebrow": "NÄHRWERTDATEN",
+    "subtitle": "Passe die Nährwerte an, um deine Analyse zu verfeinern.",
+    "breakdown": "Nährwertaufschlüsselung",
+    "values": "WERTE",
+    "per100g": "Pro 100g",
+    "reviewNote": "Überprüfe deine Werte vor der Berechnung"
   },
   "nutriScoreResults": {
     "title": "Nutri-Score Ergebnis",
@@ -116,14 +144,18 @@
     },
     "step3": {
       "text": "Erhalte sofort deine Nutri-Score-Bewertung"
-    }
+    },
+    "eyebrow": "DER ABLAUF"
   },
   "loading": {
     "analyzingImage": "Bild wird analysiert...",
-    "calculatingScore": "Score wird berechnet..."
+    "calculatingScore": "Score wird berechnet...",
+    "processing": "Wird verarbeitet..."
   },
   "nutrientBars": {
-    "nutritionBreakdown": "Nährwertaufschlüsselung"
+    "nutritionBreakdown": "Nährwertaufschlüsselung",
+    "eyebrow": "ANALYSE",
+    "note": "Balken stellen Werte relativ zu ihrer konfigurierten Maximalskala dar, nicht die empfohlene Tagesdosis."
   },
   "gallery": {
     "permissionRequiredTitle": "Berechtigung erforderlich",
@@ -153,5 +185,47 @@
     "C": "Durchschnittliche Nährwertqualität",
     "D": "Geringe Nährwertqualität, nicht häufig verzehren",
     "E": "Ungünstige Nährwertqualität, am besten vermeiden!"
+  },
+  "common": {
+    "back": "Zurück",
+    "noImage": "Kein Bild",
+    "step": "Schritt",
+    "close": "Schließen"
+  },
+  "error": {
+    "title": "Fehler",
+    "loadComments": "Kommentare konnten nicht geladen werden",
+    "addComment": "Kommentar konnte nicht hinzugefügt werden",
+    "deleteComment": "Kommentar konnte nicht gelöscht werden"
+  },
+  "toast": {
+    "success": "Erfolg",
+    "warning": "Warnung",
+    "error": "Etwas ist schiefgelaufen"
+  },
+  "hero": {
+    "eyebrow": "KI-GESTÜTZTE LEBENSMITTELINTELLIGENZ",
+    "scanSubtitle": "Finde heraus, was in deinem Essen steckt"
+  },
+  "languageModal": {
+    "title": "Sprache auswählen",
+    "subtitle": "Wähle deine bevorzugte Sprache"
+  },
+  "features": {
+    "eyebrow": "DIE AKLEE-ERFAHRUNG",
+    "title": "Klügere Entscheidungen,",
+    "titleHighlight": "jeden einzelnen Tag.",
+    "subtitle": "Entdecke die Werkzeuge, die dir helfen, deine Nahrung zu verstehen und bessere Entscheidungen zu treffen."
+  },
+  "cta": {
+    "footer": "KI-GESTÜTZTE LEBENSMITTELINTELLIGENZ"
+  },
+  "scan": {
+    "permissionMessage": "Wir benötigen deine Erlaubnis, um die Kamera anzuzeigen",
+    "grantPermission": "Berechtigung erteilen",
+    "mediaPermission": "Berechtigung zum Zugriff auf die Mediathek ist erforderlich!"
+  },
+  "gradeBadge": {
+    "eyebrow": "NÄHRWERTBEWERTUNG"
   }
 }

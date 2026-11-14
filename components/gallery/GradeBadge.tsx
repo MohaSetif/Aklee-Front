@@ -105,7 +105,7 @@ export default function GradeBadge({
           marginBottom: 25,
         }}
       >
-        NUTRITIONAL RATING
+        {t("gradeBadge.eyebrow", { defaultValue: "NUTRITIONAL RATING" })}
       </Text>
 
       {/* Grade emblem */}

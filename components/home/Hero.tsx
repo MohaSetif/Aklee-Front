@@ -162,7 +162,7 @@ export default function Hero({ user }: { user: any }) {
         <View className="mb-5 flex-row items-center gap-2 rounded-full border border-[#32D68B]/20 bg-[#32D68B]/[0.08] px-4 py-2">
           <View className="h-2 w-2 rounded-full bg-[#42E69A]" />
           <Text className="text-[10px] font-bold uppercase tracking-[2px] text-[#8EF2BF]">
-            AI FOOD INTELLIGENCE
+            {t("hero.eyebrow", { defaultValue: "AI FOOD INTELLIGENCE" })}
           </Text>
         </View>
 
@@ -214,7 +214,7 @@ export default function Hero({ user }: { user: any }) {
                 {t("scanButton")}
               </Text>
               <Text className="mt-0.5 text-[10px] font-medium text-[#073C25]/75">
-                Discover what's in your food
+                {t("hero.scanSubtitle", { defaultValue: "Discover what's in your food" })}
               </Text>
             </View>
 
@@ -265,10 +265,10 @@ export default function Hero({ user }: { user: any }) {
 
                 <View>
                   <Text className="text-[17px] font-extrabold text-white">
-                    Select Language
+                    {t("languageModal.title", { defaultValue: "Select Language" })}
                   </Text>
                   <Text className="mt-1 text-[11px] text-[#8DA296]">
-                    Choose your preferred language
+                    {t("languageModal.subtitle", { defaultValue: "Choose your preferred language" })}
                   </Text>
                 </View>
               </View>

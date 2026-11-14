@@ -85,7 +85,7 @@ export default function ZigZag({
               color="#557565"
             />
             <Text className="text-[#718C7C] text-[10px] mt-2">
-              No Image
+              {t("common.noImage", { defaultValue: "No Image" })}
             </Text>
           </View>
         )}
@@ -117,7 +117,7 @@ export default function ZigZag({
         <View className="flex-row items-center mb-3">
           <View className="w-6 h-[2px] bg-emerald-400 rounded-full mr-2" />
           <Text className="text-emerald-400 text-[10px] font-bold tracking-[2px]">
-            STEP {String(index + 1).padStart(2, "0")}
+            {t("common.step", { defaultValue: "STEP" }).toUpperCase()} {String(index + 1).padStart(2, "0")}
           </Text>
         </View>
 

@@ -75,7 +75,17 @@
       "deleteMessage": "¿Estás seguro de que deseas eliminar este comentario?",
       "deleteCancel": "Cancelar",
       "deleteConfirm": "Eliminar"
-    }
+    },
+    "title": "Mi perfil",
+    "name": "Nombre completo",
+    "email": "Correo electrónico",
+    "active": "Cuenta activa",
+    "member": "Miembro de Aklee",
+    "accountType": "Tipo de cuenta",
+    "account": "Cuenta",
+    "feedbackSubtitle": "Tus comentarios nos ayudan a crecer.",
+    "send": "Enviar comentarios",
+    "feedbackCount": "entradas"
   },
   "auth": {
     "login": "Iniciar sesión",
@@ -87,18 +97,36 @@
     "loading": {
       "login": "Iniciando sesión...",
       "register": "Registrando..."
-    }
+    },
+    "validation": "Por favor, completa todos los campos.",
+    "passwordMismatch": "Las contraseñas no coinciden.",
+    "welcome": "Bienvenido de nuevo.",
+    "join": "Únete a Aklee.",
+    "loginSubtitle": "La buena comida comienza con un poco de inspiración.",
+    "registerSubtitle": "Tu camino hacia una alimentación más inteligente comienza aquí.",
+    "loginDetails": "Introduce tus datos para continuar.",
+    "registerDetails": "Crea tu cuenta de Aklee.",
+    "secure": "Tu información permanece privada y segura."
   },
   "galleryHeader": {
     "subtitle": "Analiza etiquetas nutricionales con IA"
   },
   "imagePicker": {
     "noImage": "Ninguna imagen seleccionada",
-    "selectButton": "Seleccionar imagen"
+    "selectButton": "Seleccionar imagen",
+    "imageReady": "IMAGEN LISTA",
+    "imageSelected": "Imagen seleccionada correctamente",
+    "instructions": "Selecciona una foto de comida para descubrir su información nutricional"
   },
   "editForm": {
     "title": "Edita los valores nutricionales en caso de errores",
-    "calculateButton": "Calcular Nutri-Score"
+    "calculateButton": "Calcular Nutri-Score",
+    "eyebrow": "DATOS NUTRICIONALES",
+    "subtitle": "Ajusta los valores nutricionales para afinar tu análisis.",
+    "breakdown": "Desglose de nutrientes",
+    "values": "VALORES",
+    "per100g": "Por 100g",
+    "reviewNote": "Revisa tus valores antes de calcular"
   },
   "nutriScoreResults": {
     "title": "Resultado del Nutri-Score",
@@ -116,14 +144,18 @@
     },
     "step3": {
       "text": "Obtén tu calificación Nutri-Score al instante"
-    }
+    },
+    "eyebrow": "EL PROCESO"
   },
   "loading": {
     "analyzingImage": "Analizando imagen...",
-    "calculatingScore": "Calculando puntuación..."
+    "calculatingScore": "Calculando puntuación...",
+    "processing": "Procesando..."
   },
   "nutrientBars": {
-    "nutritionBreakdown": "Desglose nutricional"
+    "nutritionBreakdown": "Desglose nutricional",
+    "eyebrow": "ANÁLISIS",
+    "note": "Las barras representan valores relativos a su escala máxima configurada, no la ingesta diaria recomendada."
   },
   "gallery": {
     "permissionRequiredTitle": "Permiso requerido",
@@ -153,5 +185,47 @@
     "C": "Calidad nutricional media",
     "D": "Pobre calidad nutricional, no lo comas con frecuencia",
     "E": "Calidad nutricional desfavorable, ¡evita comerlo!"
+  },
+  "common": {
+    "back": "Volver",
+    "noImage": "Sin imagen",
+    "step": "Paso",
+    "close": "Cerrar"
+  },
+  "error": {
+    "title": "Error",
+    "loadComments": "Error al cargar comentarios",
+    "addComment": "Error al agregar comentario",
+    "deleteComment": "Error al eliminar comentario"
+  },
+  "toast": {
+    "success": "Éxito",
+    "warning": "Advertencia",
+    "error": "Algo salió mal"
+  },
+  "hero": {
+    "eyebrow": "INTELIGENCIA ALIMENTARIA CON IA",
+    "scanSubtitle": "Descubre lo que hay en tu comida"
+  },
+  "languageModal": {
+    "title": "Seleccionar idioma",
+    "subtitle": "Elige tu idioma preferido"
+  },
+  "features": {
+    "eyebrow": "LA EXPERIENCIA AKLEE",
+    "title": "Decisiones más inteligentes,",
+    "titleHighlight": "cada día.",
+    "subtitle": "Descubre las herramientas que te ayudan a entender tu comida y tomar mejores decisiones."
+  },
+  "cta": {
+    "footer": "INTELIGENCIA ALIMENTARIA CON IA"
+  },
+  "scan": {
+    "permissionMessage": "Necesitamos tu permiso para mostrar la cámara",
+    "grantPermission": "Conceder permiso",
+    "mediaPermission": "¡Se requiere permiso para acceder a la biblioteca multimedia!"
+  },
+  "gradeBadge": {
+    "eyebrow": "CLASIFICACIÓN NUTRICIONAL"
   }
 }
